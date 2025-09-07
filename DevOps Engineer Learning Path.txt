@@ -1,0 +1,38 @@
+# DevOps Engineer Learning Path 
+
+### Get Your Basics Right
+1. 12‑Factor App
+2. DevOps Pre‑Requisite Course
+3. Fundamentals of DevOps
+
+### Learn Linux
+4. Learning Linux Basics Course & Labs
+.Shell Scripts for Beginners
+
+### Learn Programming
+.Golang
+.Python Basics
+
+### Learn Version Control
+8. GIT for Beginners
+
+###Learn Popular CI/CD Tools
+.Jenkins For Beginners
+
+### Ace Container Concepts
+.Docker Training Course for the Absolute Beginner
+
+### Learn Container Orchestration
+11. Kubernetes for the Absolute Beginners – Hands‑on Tutorial
+
+### Infrastructure as Code
+12. Terraform Basics Training Course
+
+### Get to the Advanced Learning
+.Helm for Beginners
+.Istio Service Mesh
+.GitOps with ArgoCD
+.Prometheus Certified Associate (PCA)
+
+Get Career Ready!
+17. DevOps Interview Preparation Course
