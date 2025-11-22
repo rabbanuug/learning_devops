@@ -58,6 +58,20 @@ echo "echo \"This should go under the sha-bang\"" > test.sh
 file test.sh
 
 sed -i '1s/^/#!\/bin\/sh\n/' test.sh
+# sed → stream editor for modifying files.
+# -i → edit file in-place (directly modifies test.sh).
+# '1s/^/.../'
+# 1 → only apply to line 1.
+# s/^/.../ → substitute at the beginning of the line (^ = start).
+# So, it adds text at the start of the first line.
+#!\/bin\/sh\n
+#! → shebang marker.
+
+/bin/sh → shell interpreter (so script runs with /bin/sh).
+
+\/ → escaped / (so sed doesn’t confuse it with delimiters).
+
+\n → newline (so that the original first line of the file moves down).
 
 cat test.sh
 
@@ -73,3 +87,26 @@ ls -lah test.sh
 
 chmod u+s test.sh
 ls -lah test.sh
+
+chmod u+rwx filename
+chmod g+w filename
+chmod o+r filename
+
+# User - rwx: 4+2+1 =7
+# Group - rw: 4+2 = 6
+# Other - r = 4
+
+chmod 764 filename
+
+umask
+umask -S
+
+##### Variables #####
+var1='This is ok'
+echo var1
+echo $var1
+
+echo ${var1}
+echo ${var1}ay
+echo $var1ay
+

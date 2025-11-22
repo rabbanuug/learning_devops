@@ -4,7 +4,7 @@ x=10
 echo "Printing the value of x using a default fallback value"
 echo "${x:-20}"
 echo "Unsetting x"
-unset -v x
+unset -v x # -v is for verbose, it shows the action of unsetting
 echo "Printing the value of x using a default fallback value"
 echo "${x:-20}"
 echo "Setting the value of x to null"

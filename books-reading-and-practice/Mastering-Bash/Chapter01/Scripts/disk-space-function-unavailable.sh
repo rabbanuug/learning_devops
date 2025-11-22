@@ -34,5 +34,3 @@ print
 unset -f print
 
 echo "Unset done, now  let us invoke the function"
-
-print
