@@ -1,0 +1,24 @@
+aws ec2 create-key-pair \
+--key-name xfusion-kp \
+--key-type rsa \
+--query 'KeyMaterial' \
+--output text > xfusion-kp.pem
+
+
+# Post-Creation Step: Secure the Key AWS requires your private key file to be protected from read/write operations by others. 
+
+chmod 400 xfusion-kp.pem
+
+
+# chech and ensure the key is created 
+aws ec2 describe-key-pairs --key-names xfusion-kp
+
+Component		Function
+aws	      		Calls the AWS Command Line Interface (CLI) tool installed on your machine.
+ec2	        	Specifies the service you want to interact with (in this case, Amazon EC2).
+create-key-pair		The specific API action (sub-command) to execute. It tells AWS to generate a new public/private key pair.
+--key-name xfusion-kp	Assigns a unique name to the key pair within your AWS account and region. This is how you will reference the key later when launching instances.
+--key-type rsa		Specifies the encryption algorithm. RSA is the industry standard for SSH access. (The alternative is often ED25519).
+--query 'KeyMaterial'	Crucial Step: By default, AWS returns a JSON block containing metadata (fingerprint, key ID, tags) and the private key. This flag filters the output to return only the private key string (KeyMaterial).
+--output text		Forces the CLI to output the raw text string without quoting it or formatting it as JSON. This ensures the file content is a valid PEM format.
+> xfusion-kp.pem	Shell Redirection: This is a Linux/Shell operator (not part of AWS CLI). It takes the output from the command (the private key text) and saves it into a file named xfusion-kp.pem on your local drive.
