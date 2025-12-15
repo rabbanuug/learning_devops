@@ -1,0 +1,23 @@
+thor@jumphost ~$ ssh banner@172.16.238.12
+The authenticity of host '172.16.238.12 (172.16.238.12)' can't be established.
+ED25519 key fingerprint is SHA256:D7OlN5gFd6Lns7cTU4VHy94cMTuf/QbjErpurAA4VMA.
+This key is not known by any other names
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '172.16.238.12' (ED25519) to the list of known hosts.
+
+banner@172.16.238.12's password: 
+[banner@stapp03 ~]$ sudo useradd javed -s /sbin/nologin
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+
+[sudo] password for banner: 
+[banner@stapp03 ~]$ su javed
+Password: 
+
+grep javed /etc/passwd

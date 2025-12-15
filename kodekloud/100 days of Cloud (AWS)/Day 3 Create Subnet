@@ -1,0 +1,53 @@
+The Nautilus DevOps team is strategizing the migration of a portion of their infrastructure to the AWS cloud. Recognizing the scale of this undertaking, they have opted to approach the migration in incremental steps rather than as a single massive transition.
+
+For this task, create one subnet named nautilus-subnet under default VPC.
+
+Use below given AWS Credentials: (You can run the showcreds command on aws-client host to retrieve these credentials)
+
+Console URL	https://650459376731.signin.aws.amazon.com/console?region=us-east-1
+Username	kk_labs_user_585611
+Password	DjMy@y^6alvS
+Start Time	Tue Dec 09 05:00:17 UTC 2025
+End Time	Tue Dec 09 06:00:17 UTC 2025
+
+Notes:
+
+Create the resources only in us-east-1 region.
+
+To display or hide the terminal of the AWS client machine, you can use the expand toggle button as shown below:
+
+
+DEFAULT_VPC_ID=$(aws ec2 describe-vpcs --filters Name=is-default,Values=true --query 'Vpcs[0].VpcId' --output text --region us-east-1)
+echo "Found Default VPC ID: $DEFAULT_VPC_ID"
+
+aws ec2 create-subnet \
+    --vpc-id $DEFAULT_VPC_ID \
+    --cidr-block 172.31.10.0/24 \
+    --availability-zone us-east-1a \
+    --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=nautilus-subnet}]' \
+    --region us-east-1
+
+
+
+
+########## error
+An error occurred (InvalidSubnet.Conflict) when calling the CreateSubnet operation: The CIDR '172.31.10.0/24' conflicts with another subnet
+########## 
+
+# List all existing subnets in that VPC
+aws ec2 describe-subnets \
+    --filters Name=vpc-id,Values=$DEFAULT_VPC_ID \
+    --query 'Subnets[].{Name:Tags[?Key==`Name`]|[0].Value,CIDR:CidrBlock,AZ:AvailabilityZone}' \
+    --output table \
+    --region us-east-1
+
+
+
+# Verification
+To confirm the subnet creation, run the verification command again:
+
+aws ec2 describe-subnets \
+    --filters Name=tag:Name,Values=nautilus-subnet \
+    --query 'Subnets[0].{SubnetId:SubnetId,CIDR:CidrBlock,VpcId:VpcId}' \
+    --output table \
+    --region us-east-1

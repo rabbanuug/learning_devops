@@ -1,0 +1,61 @@
+🛠️ AWS CLI Command
+Run the following command, replacing [Your_Region] with your desired AWS region (e.g., us-east-1). This command creates the security group and immediately authorizes the inbound rules.
+
+aws ec2 create-security-group \
+    --group-name xfusion-sg \
+    --description "Security group for Nautilus App Servers" \
+    --vpc-id $(aws ec2 describe-vpcs --filters Name=is-default,Values=true --query 'Vpcs[0].VpcId' --output text) \
+    --region [Your_Region]
+
+
+aws ec2 create-security-group \
+    --group-name xfusion-sg \
+    --description "Security group for Nautilus App Servers" \
+    --vpc-id $(aws ec2 describe-vpcs --filters Name=is-default,Values=true --query 'Vpcs[0].VpcId' --output text) \
+    --region us-east-1
+
+⚙️ Adding Inbound Rules
+After the security group is created, you need to add the two required inbound rules:
+
+1. HTTP Rule (Port 80)
+This rule allows all IP addresses (0.0.0.0/0) to access port 80 (HTTP). This is necessary for your application servers to serve web traffic.
+
+Bash
+
+aws ec2 authorize-security-group-ingress \
+    --group-name xfusion-sg \
+    --protocol tcp \
+    --port 80 \
+    --cidr 0.0.0.0/0 \
+    --region [Your_Region]
+
+aws ec2 authorize-security-group-ingress \
+    --group-name xfusion-sg \
+    --protocol tcp \
+    --port 80 \
+    --cidr 0.0.0.0/0 \
+    --region us-east-1
+
+2. SSH Rule (Port 22)
+This rule allows all IP addresses (0.0.0.0/0) to access port 22 (SSH). This is necessary for the DevOps team to remotely manage and administer the servers.
+
+Bash
+
+aws ec2 authorize-security-group-ingress \
+    --group-name xfusion-sg \
+    --protocol tcp \
+    --port 22 \
+    --cidr 0.0.0.0/0 \
+    --region [Your_Region]
+
+aws ec2 authorize-security-group-ingress \
+    --group-name xfusion-sg \
+    --protocol tcp \
+    --port 22 \
+    --cidr 0.0.0.0/0 \
+    --region us-east-1
+
+🔎 Verification (Optional)
+You can verify that the security group and its rules were created successfully using the following command:
+
+aws ec2 describe-security-groups --group-names xfusion-sg
