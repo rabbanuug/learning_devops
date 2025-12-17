@@ -1,0 +1,66 @@
+The Nautilus DevOps team has been creating a couple of services on AWS cloud. They have been breaking down the migration into smaller tasks, allowing for better control, risk mitigation, and optimization of resources throughout the migration process. Recently they came up with requirements mentioned below.
+
+An instance named xfusion-ec2 and an elastic network interface named xfusion-eni already exists in us-east-1 region.
+
+Attach the xfusion-eni network interface to the xfusion-ec2 instance.
+Make sure status is attached before submitting the task.
+Please make sure instance initialisation has been completed before submitting this task.
+
+
+
+Use below given AWS Credentials. (You can run the showcreds command on aws-client host to retrieve these credentials)
+
+Console URL	https://889979680976.signin.aws.amazon.com/console?region=us-east-1
+Username	kk_labs_user_293834
+Password	i@arldM@C7le
+Start Time	Wed Dec 17 09:41:24 UTC 2025
+End Time	Wed Dec 17 10:41:24 UTC 2025
+
+Notes:
+
+Create the resources only in us-east-1 region.
+
+
+solution:
+1. Retrieve the Resource IDs
+# Get Instance ID
+INSTANCE_ID=$(aws ec2 describe-instances \
+    --filters "Name=tag:Name,Values=xfusion-ec2" \
+    --query "Reservations[0].Instances[0].InstanceId" \
+    --output text \
+    --region us-east-1)
+
+# Get ENI ID
+ENI_ID=$(aws ec2 describe-network-interfaces \
+    --filters "Name=tag:Name,Values=xfusion-eni" \
+    --query "NetworkInterfaces[0].NetworkInterfaceId" \
+    --output text \
+    --region us-east-1)
+
+echo "Instance ID: $INSTANCE_ID"
+echo "ENI ID: $ENI_ID"
+
+2: Wait for Instance Initialization
+
+echo "Waiting for instance initialization..."
+aws ec2 wait instance-status-ok --instance-ids $INSTANCE_ID --region us-east-1
+echo "Initialization completed."
+
+Step 3: Attach the Network Interface
+Now, attach the ENI to the instance. You must specify a device-index. Since the primary interface is 0, we will use index 1.
+
+aws ec2 attach-network-interface \
+    --network-interface-id $ENI_ID \
+    --instance-id $INSTANCE_ID \
+    --device-index 1 \
+    --region us-east-1
+
+~ on ☁️  (us-east-1) ➜  aws ec2 attach-network-interface \
+    --network-interface-id $ENI_ID \
+    --instance-id $INSTANCE_ID \
+    --device-index 1 \
+    --region us-east-1
+{
+    "AttachmentId": "eni-attach-05d5e51656fb339d1",
+    "NetworkCardIndex": 0
+}
