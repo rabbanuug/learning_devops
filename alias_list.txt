@@ -1,0 +1,12 @@
+# first open ~/.bashrc. and add below required lines
+
+# package manager
+alias nalad='sudo nala update'
+alias nalag='sudo nala upgrade -y'
+
+# k8s
+alias k='kubectl'
+alias mk='minikube'
+
+# finally execute 
+source ~/.bashrc
