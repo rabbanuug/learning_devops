@@ -1,0 +1,202 @@
+There is a critical issue going on with the Nautilus application in Stratos DC. The production support team identified that the application is unable to connect to the database. After digging into the issue, the team found that mariadb service is down on the database server.
+
+Look into the issue and fix the same.
+
+Solution:
+Below is a **clean, fully structured incident resolution document** based on everything you did and observed. You can directly use this as a **production RCA / task solution / KodeKloud-style answer**.
+
+---
+
+# 🚨 Nautilus Application – MariaDB Connectivity Issue
+
+**Environment:** Stratos DC
+**Host:** `stdb01.stratos.xfusioncorp.com`
+**Service:** MariaDB 10.5
+**Impact:** Nautilus application unable to connect to database
+
+---
+
+## 🧩 Problem Statement
+
+The Nautilus application was unable to connect to its backend database. The production support team identified that the **MariaDB service was down** on the database server.
+
+---
+
+## 🔍 Investigation & Findings
+
+### 1. MariaDB Service Status
+
+```bash
+sudo systemctl status mariadb
+```
+
+**Result:**
+
+* Service was **inactive (dead)**
+* Service exited immediately after startup
+* `mariadbd` exited with **status=1 (FAILURE)**
+
+---
+
+### 2. System Logs Analysis
+
+```bash
+journalctl -xeu mariadb.service
+```
+
+**Key Observations:**
+
+* MariaDB started and exited immediately
+* No socket in use
+* No crash loop
+* No obvious binary or library issue
+
+---
+
+### 3. Configuration Review
+
+Checked MariaDB configuration files:
+
+```bash
+sudo mariadbd --verbose --help | grep -A 1 "Default options"
+```
+
+**Files read:**
+
+* `/etc/my.cnf`
+* `/etc/my.cnf.d/*.cnf`
+
+Listed included config files:
+
+```bash
+ls /etc/my.cnf.d/
+```
+
+Found:
+
+```
+enable_encryption.preset
+```
+
+---
+
+### 4. Root Cause Identified ✅
+
+The file **`enable_encryption.preset`** enables the following options:
+
+```ini
+aria-encrypt-tables
+encrypt-binlog
+encrypt-tmp-disk-tables
+encrypt-tmp-files
+loose-innodb-encrypt-log
+loose-innodb-encrypt-tables
+```
+
+⚠️ **Problem:**
+These encryption options require an **encryption plugin** (e.g., `file_key_management`) to be installed and configured.
+
+📌 Since no encryption plugin was configured, MariaDB:
+
+* Started
+* Detected encrypted tables
+* Failed to initialize
+* Shut down immediately
+
+---
+
+## 🛠️ Resolution Steps
+
+### Step 1: Disable Encryption Preset
+
+Temporarily disable encryption by renaming the preset file:
+
+```bash
+sudo mv /etc/my.cnf.d/enable_encryption.preset \
+        /etc/my.cnf.d/enable_encryption.preset.bak
+```
+
+---
+
+### Step 2: Clean Up Stale Socket
+
+```bash
+sudo rm -f /var/lib/mysql/mysql.sock
+```
+
+---
+
+### Step 3: Fix Directory Ownership (Critical)
+
+Ensured MariaDB has correct permissions on all required directories.
+
+```bash
+# Fix data directory
+sudo chown -R mysql:mysql /var/lib/mysql
+
+# Fix log directory
+sudo chown -R mysql:mysql /var/log/mariadb
+
+# Ensure PID directory exists
+sudo mkdir -p /run/mariadb
+sudo chown -R mysql:mysql /run/mariadb
+```
+
+---
+
+### Step 4: Reload systemd & Start MariaDB
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl start mariadb
+```
+
+---
+
+## ✅ Verification
+
+```bash
+sudo systemctl status mariadb
+```
+
+**Result:**
+
+```
+Active: active (running)
+Status: "Taking your SQL requests now..."
+```
+
+MariaDB is now running successfully.
+
+---
+
+## 🎯 Final Outcome
+
+* MariaDB service restored
+* Database connectivity re-established
+* Nautilus application can now connect to the database
+* Incident resolved successfully
+
+---
+
+## 📝 Root Cause Summary (RCA)
+
+| Item       | Description                                            |
+| ---------- | ------------------------------------------------------ |
+| Root Cause | Encryption enabled without required encryption plugin  |
+| Trigger    | `enable_encryption.preset` file                        |
+| Impact     | MariaDB failed to start                                |
+| Fix        | Disable encryption + fix directory ownership           |
+| Prevention | Configure encryption plugin before enabling encryption |
+
+---
+
+## 🔐 Recommendation (Optional – Production)
+
+If encryption is required in the future:
+
+* Install and configure `file_key_management` plugin
+* Securely manage encryption keys
+* Enable encryption **only after plugin validation**
+
+---
