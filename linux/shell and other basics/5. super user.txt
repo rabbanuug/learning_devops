@@ -1,0 +1,30 @@
+https://www.scaler.com/topics/super-user-in-linux/
+
+
+-- disable root login by changing its shell to nologin
+sudo sed -i 's_root:/bin/bash_root:/sbin/nologin_' /etc/passwd
+or
+sudo passwd -l root       # lock the root account.
+
+
+-- enable root login by changing its shell back to bash
+sudo sed -i 's_root:/sbin/nologin_root:/bin/bash_' /etc/passwd
+or
+sudo passwd -u root     # unlock the root account.
+
+
+-- verify current root shell
+getent passwd root
+
+-- display the username of the current user 
+whoami
+
+-- display the username of the current user 
+id
+id -un 
+id -u 
+id -G
+
+-- switch to another user (replace 'username' with the actual username)
+su - username
+

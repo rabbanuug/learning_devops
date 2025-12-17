@@ -1,0 +1,8 @@
+# switch to root user
+su -
+
+# give permission to the user
+usermod -aG sudo username
+
+# reboot the system
+reboot

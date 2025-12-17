@@ -1,0 +1,127 @@
+-- View currently configured directories in $PATH
+$echo $PATH
+
+-- To see what directory a command belongs to, you can use the which command.
+$which date
+
+-- Add Directory to PATH Variable
+- Temporarily add a directory to $PATH
+$ export PATH="/bin/myscripts:$PATH"
+
+- Permanently add a directory to $PATH
+$ nano ~/.bashrc
+$ export PATH="/bin/myscripts:$PATH"
+$ source ~/.bashrc
+
+- Remove directory from $PATH
+The directories for PATH can be configured in the ~/.bashrc file (per user basis) or the /etc/environment (system wide variables).
+
+
+
+______________________________________________________
+
+-- Different types of Linux commands
+
+1. Internal or built-in shell command
+2. External command/executable/file
+3. A shell function
+4. An alias
+5. A keyword
+
+-- Check type of command
+$ type <command_name>
+$ type -t <command_name>
+$ type -a <command_name>
+
+-- Examples
+$ type pwd
+$ type date
+$ type hello
+$ type ping
+
+- Display a single word
+$ type -t ping
+$ type -t if
+$ type -t vi
+$ type -t nano
+
+- show all possible locations
+$ type -a ls
+
+
+-- What is the $PATH variable?
+    The PATH variable contains a set of directories where executable programs such as ping, date, vi, docker and others are stored on Linux or Unix-like systems.
+
+- Check current PATH variable
+$ echo "$PATH"
+- Display each directory in PATH on a new line
+$ echo "${PATH//:/$'\n'}"
+
+
+-- print resolved symbolic links or canonical file names under Linux.
+Try the readlink command or realpath command:
+
+$ ls -l /bin/ls
+$ readlink -f /bin/ls
+$ realpath /bin/ls
+$ ls -ld /bin
+
+
+-- display information about commands
+
+$ command -v <command_name>
+$ command -V <command_name>
+$ type <command_name>
+
+command -v date
+command -v pwd
+command -v ping
+command -v docker
+
+
+-- locate a Linux command
+$ which <command_name>
+$ whereis <command_name>
+$ type <command_name>
+
+
+-- Find and locate commands
+
+locate -b '\date'
+## OR ##
+find / -name "date" -ls
+# sudo for all files 
+sudo find / -name "date" -ls
+
+
+-- Displaying help about Linux commands
+
+- whatis command
+$ whatis ls
+$ whatis clear
+$ whatis date
+$ whatis gcc
+
+- for all External commands
+$ man date
+$ man ls
+$ man gcc
+$ man bash
+$ info ls
+$ info bash
+$ man which
+
+
+- For all Bash keywords and builtins
+help if
+help exit
+help logout
+help type
+help command
+
+- Display installed files of a package
+dpkg -L docker-ce
+dpkg -L docker-ce | more
+
+- 
+apt show docker-ce

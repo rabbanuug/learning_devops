@@ -1,0 +1,51 @@
+https://linuxhandbook.com/bash-history-tips/?ref=itsfoss.com
+
+
+-- View bash history
+```bash
+history
+```
+
+-- show only the last 7 commands from the history
+```bash
+history 7
+```
+
+-- Run command from bash history
+```bash
+!n
+```
+Where n is the command number from the history list.
+
+- return last command with !!
+```bash
+!!
+sudo !!
+```
+
+- return last command starting with specific characters
+```bash
+!echo
+```
+
+- return last command containing specific string
+```bash
+!?string
+```
+
+-- Search bash history
+- Press Ctrl + r and start typing the command or part of the command you want to search for.
+- Press Ctrl + r again to cycle through previous matches.
+
+
+-- Reuse arguments from previous commands in your history
+```bash
+new_command !$
+# or
+new_command !*
+```
+
+5. Cleaning your history of redundant entries
+```bash
+history -c
+```

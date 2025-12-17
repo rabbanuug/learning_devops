@@ -1,0 +1,30 @@
+https://linuxhandbook.com/help-command/
+https://itsfoss.com/linux-command-help/
+https://labex.io/tutorials/linux-get-help-on-linux-commands-18000
+
+
+help help
+
+help command 
+help -d command
+help -m command
+help -s command
+
+-- Get help with Linux commands in the terminal
+- There are two main commands to get help on the usage of a Linux command:
+1. help: For shell builtin commands
+2. man: For other Linux commands
+
+- Some examples of built-in commands are echo, cd, and alias.
+- Linux commands like ls, mv, rm, cat, less, etc are part of a software package called GNU coreutils. They come preinstalled on almost all Linux distributions.
+
+- check all th built-in commands
+$ help
+
+- Use man to see command documentation
+man <command_name>
+
+______________________________________________________
+
+-- Use apropos to search for commands related to a keyword
+$ apropos <keyword>

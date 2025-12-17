@@ -1,0 +1,27 @@
+https://opensource.com/article/17/6/bash-parameter-expansion
+https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html
+https://medium.com/@linuxrootroom/what-is-parameter-expansion-in-bash-0b5298d0cde6
+
+------- Bash Parameter Expansion -------
+- Check current PATH variable
+$ echo "$PATH"
+- Display each directory in PATH on a new line
+$ echo "${PATH//:/$'\n'}"
+
+🔹 ${PATH//:/$'\n'}
+This is bash parameter expansion, meaning it modifies the value of PATH.
+: is the character we want to replace
+$'\n' means a newline
+// means replace all occurrences of the character
+
+
+- bash parameter expansion Examples
+$ VAR="apple:banana:cherry"
+$ echo "${VAR//:/$'\n'}"
+apple
+banana 
+cherry
+
+ex-2
+$ FILE="file1.txt,file2.txt,file3.txt"
+$ echo "${FILE//,/ }"

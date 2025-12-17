@@ -1,0 +1,149 @@
+https://linuxhandbook.com/sort-command/
+https://tecadmin.net/linux-sort-command/
+https://labex.io/tutorials/linux-linux-sort-command-text-sorting-219196
+
+
+numbers > letters
+lowercase > uppercase
+
+sort data.txt
+
+-- sort in reverse order
+sort -r data.txt 
+sort -r < file.txt
+
+
+-- Sorting by Field
+sort -k 2 data.txt 
+
+-- Specifying the Field Separator
+sort -t "," -k 2 data.txt 
+
+-- Removing Duplicate Lines
+sort -u data.txt 
+
+-- Specifying the Output File
+sort data.txt -o sorted_data.txt 
+or 
+sort data.txt > sorted_data.txt 
+
+-- Combining Multiple Options
+sort -nr data.txt -o reverse_sorted_data.txt 
+or
+sort -t "," -k 2,3 -u data.txt 
+
+____________________________________________________
+
+sorting by number
+# student_age.txt
+David Lee:21
+Alice Johnson:18
+Charlie Brown:19
+Bob Smith:20
+Eve Wilson:18
+
+sort -n -t: -k2 student_age.txt
+
+-- breakdown the command
+-n: This option tells sort to perform a numeric sort.
+-t:: This specifies that fields are separated by colons.
+-k2: This tells sort to use the second field (the age) as the sorting key.
+
+- Without the -n option, sort would treat the ages as strings, leading to an incorrect order (like 18, 19, 20, 21, 3). The -n option ensures proper numeric ordering.
+
+-- Reverse Sorting of Student Grades
+# student_grades.txt
+David Lee:87
+Alice Johnson:92
+Charlie Brown:95
+Bob Smith:88
+Eve Wilson:91
+
+- highest to lowest
+sort -nr -t: -k2 ~/project/student_grades.txt
+
+- lowest to highest
+sort -n -t: -k2 ~/project/student_grades.txt
+
+-- Sorting Student Records by Multiple Fields
+# student_records.txt
+David Lee:21:87
+Alice Johnson:18:92
+Charlie Brown:19:95
+Bob Smith:20:88
+Eve Wilson:18:91
+
+- 
+sort -t: -k2n -k3nr ~/project/student_records.txt
+
+- each part of the command means:
+    -t: specifies that fields are separated by colons
+    -k2n sorts based on the second field (age) numerically
+    -k3nr then sorts based on the third field (grade) numerically in reverse order
+- This will display the student records sorted primarily by age (ascending) and secondarily by grade (descending) when ages are the same:
+
+
+-- Removing Duplicate Entries
+
+# student_clubs.txt
+Alice Johnson:Chess Club
+Bob Smith:Debate Team
+Charlie Brown:Chess Club
+David Lee:Science Club
+Eve Wilson:Debate Team
+Alice Johnson:Chess Club
+Bob Smith:Science Club
+
+- To sort this list and remove duplicates
+
+
+-- summary
+Basic alphabetical sorting
+Numeric sorting with -n
+Reverse sorting with -r
+Sorting by multiple fields with -k
+Using custom field separators with -t
+Removing duplicates with -u
+Other useful sort options include:
+
+-f: Ignore case when sorting
+-b: Ignore leading blanks
+-c: Check if the input is already sorted
+-o: Write output to a file instead of standard output
+
+
+--  Random sort [option -R]
+sort filename.txt -R
+
+
+-- Sort by months [option -M]
+sort filename.txt -M
+
+# file.txt
+March
+Feb
+February
+April
+August
+July
+June
+November
+October
+December
+May
+September
+1
+4
+3
+6
+01/05/19
+01/10/19
+02/06/18
+
+
+-- Ignore case while sorting [option -f]
+sort filename.txt -f
+
+-- Sort by human numeric values [option -h]
+Sort by human numeric values [option -h]
+

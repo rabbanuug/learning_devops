@@ -1,0 +1,71 @@
+
+# file.txt
+The Mysterious Affair at Styles
+The Secret Adversary
+The Murder on the Links
+The Man in the Brown Suit
+The Secret of Chimneys
+The Murder of Roger Ackroyd
+The Big Four
+The Mystery of the Blue Train
+The Seven Dials Mystery
+The Murder at the Vicarage
+Giant's Bread
+The Floating Admiral
+The Sittaford Mystery
+Peril at End House
+Lord Edgware Dies
+Murder on the Orient Express
+Unfinished Portrait
+Why Didn't They Ask Evans?
+Three Act Tragedy
+Death in the Clouds
+
+tail file.txt
+
+-- Print last N lines 
+tail -n N <filename>
+or
+tain N <filename>
+
+-- Print all lines starting with the line number N
+tail -n +N <filename>
+
+-- Using multiple files with tail command
+tail -n N <file1> <file2> <file3>
+
+- The output is combined for all the files and by default, the file name is displayed in lines beginning with “==>”.
+
+
+-- Monitor files in real time with tail command [Very useful for log monitoring]
+tail -f <log-file>
+
+-- Using the tail command with pipes
+ls -l | tail -n 3
+
+-- Show the tail command output with line numbers
+nl <filename> | tail -3
+
+
+____________________________________________
+
+-- How to Display a Specific Number of Bytes
+tail -c <NUMBER> filename.txt
+or
+tail -c 500 filename.txt
+or 
+tail -c 2k filename.txt
+
+
+-- keep monitoring the file when it is recreated
+tail -F filename.txt
+
+
+-- How to Use Tail with Other Commands
+tail -f /var/log/apache2/access.log | grep 192.168.42.12
+
+ps aux | sort -nk +3 | tail -5
+
+-- Viewing Content from a Specific Line
+tail -n +50 /home/labex/project/system.log
+

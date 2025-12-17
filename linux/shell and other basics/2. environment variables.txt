@@ -1,0 +1,79 @@
+https://labex.io/tutorials/linux-environment-variables-in-linux-385274
+https://www.computernetworkingnotes.com/linux-tutorials/linux-environment-variables-list-set-create-remove.html
+https://linuxize.com/post/how-to-set-and-list-environment-variables-in-linux/
+
+
+-- Types of Variables in Linux
+1. Shell Variable
+2. Environment Variable
+3. Permanent Variable
+
+- Shell variable
+    A shell variable is a variable that is defined and used only within the shell (terminal) session. It is not inherited by child processes or other programs started from that shell.
+
+- Environment variable
+    An environment variable is a variable that is available to the shell and all its child processes. It is used to pass information to programs and scripts running in the shell environment.
+
+
+-- shell variable
+my_var="Hello, Linux"
+
+-- environment variable
+- view all current environment variables
+$ env
+$ printenv
+
+- one of the environment variable is PATH
+$ echo "$PATH"
+
+-- set environment variable
+- temporary (for current session only)
+$ export MY_ENV_VAR="This is an environment variable"
+
+- Making Environment Variables permanent (for all future sessions)
+$ nano ~/.bashrc
+export MY_ENV_VAR="This is a permanent environment variable"
+export PATH="/bin/myscripts:$PATH"
+source ~/.bashrc
+$
+
+-- unset environment variable
+$ unset MY_ENV_VAR
+-- view specific environment variable
+$ echo "$MY_ENV_VAR"
+
+
+______________________________________________________
+
+-- The following command appends the current path and adds the /opt/bin directory to the search list.
+$ PATH=$PATH:/opt/bin
+
+
+
+______________________________________________________
+
+KEY=value
+KEY="Some other value"
+KEY=value1:value2
+
+$ printenv HOME
+$ printenv LANG PWD
+
+-- Below are some of the most common environment variables:
+
+USER - The current logged in user.
+HOME - The home directory of the current user.
+EDITOR - The default file editor to be used. This is the editor that will be used when you type edit in your terminal.
+SHELL - The path of the current user’s shell, such as bash or zsh.
+LOGNAME - The name of the current user.
+PATH - A list of directories to be searched when executing commands. When you run a command the system will search those directories in this order and use the first found executable.
+LANG - The current locales settings.
+TERM - The current terminal emulation.
+MAIL - Location of where the current user’s mail is stored.
+
+
+--get a list of all variables, including environment, shell and variables,
+$ set
+$ set | less
+
+echo $BASH_VERSION

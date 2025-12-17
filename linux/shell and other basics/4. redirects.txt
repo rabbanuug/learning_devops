@@ -1,0 +1,82 @@
+-- With output redirection, you can redirect the output to a file. If this output files doesn’t exist, the shell will create it.
+```sh
+$ command > output.txt
+```
+
+-- To append the output to an existing file, use the append operator (>>):
+```sh
+$ command >> output.txt
+```
+
+-- Pipe redirection
+-- You can use the pipe operator (|) to redirect the output of one command as the input to another command.
+
+```sh
+$ command1 | command2
+```
+-- Here, the output of command1 is passed as input to command2.
+
+-- count the number of visible files in the current directory. 
+```sh
+ls -1 | wc -l
+```
+
+-- You may connect more commands as long as the output of one command can be used as the input of the next command.
+
+
+
+-- can use stdin redirection to pass the content of a text file to a command like this:
+$ command < file
+$ head < file.txt
+$ less < file.txt
+
+
+
+-- it converts the input text from lower to upper case
+$ tr 'a-z' 'A-Z' < file.txt
+cat filename.txt | tr a-z A-Z
+
+
+-- combine input and output redirection
+$ ls *.txt | wc -l > count.txt
+
+
+-- Error redirection
+- how do you distinguish between the stdout and stderr when they are both output data stream? By their stream ID (also called file descriptor).
+
+- stdout has the stream ID 1
+- stderr has the stream ID 2
+
+- By default when you use the output redirection symbol >, it actually means 1>. In words, you are saying that data stream with ID 1 is being outputted here.
+
+- When you have to redirect the stderr, you use its ID like 2> or 2>>. This signifies that the output redirection is for data stream stderr (ID 2).
+
+- example
+```sh
+ls faksdf 2> error.txt
+```
+
+-- You can also redirect both stdout and stderr to the same file.
+```sh
+ls -l new.txt fff 2>> combined.txt >> combined.txt 
+ls new.txt fff > combined.txt 2>&1
+```
+
+- you cannot use 2>>&1 thinking of using it in append mode. 2>&1 goes in append mode already.
+
+______________________________________________________
+
+-- easy file creation with redirection
+$ > newfile.txt
+
+
+-- You can use the append redirection (or the output redirection) to write directly into a file without using a text editor. 
+$ cat >> quotes.txt
+-- To stop the input, press Ctrl + D
+
+-- discarding error messages
+$ cat quotes.txt idontexist > outfile 2> /dev/null
+
+-- Redirecting Output and Errors into a Single File
+$ cat test.sh ido &> output-and-error.txt
+

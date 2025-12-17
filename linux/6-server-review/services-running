@@ -1,0 +1,35 @@
+
+-- init or systemd based?
+pstree | head -5
+
+-- Using systemctl to List Services
+systemctl --type=service --state=running
+
+-- focus on specific service
+systemctl --type=service --state=running | grep ssh
+
+-- possible values of the sub-state instead: 
+dead, exited, failed, inactive, or running.
+
+-- failed services
+systemctl --type=service --state=failed
+
+-- combination of sub state
+systemctl --type=service --state=failed,exited
+
+-- same results producing commands
+sudo systemctl list-units --type=service --state=running
+sudo systemctl --type=service --state=running
+
+-- using systemctl to list unit files
+systemctl list-unit-files --state=enabled
+
+-- show all installed unit files
+systemctl list-unit-files
+
+-- unit files that are either disabled or failed to launch
+systemctl list-unit-files --state=disabled,failed
+
+-- looking at one service in details
+systemctl status sshd
+

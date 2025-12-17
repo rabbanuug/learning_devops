@@ -1,0 +1,55 @@
+-- Utilize the command below to monitor the system authentication log file in real-time:
+
+for ubuntu
+sudo tail -f /var/log/auth.log
+
+for fedora/CentOS/RHEL
+sudo tail -f /var/log/secure
+
+-- use the journalctl command to view the authentication logs when filtering by the ssh service:
+journalctl -u ssh 
+
+
+_______________________
+
+
+-- install vector 
+bash -c "$(curl -L https://setup.vector.dev)"
+sudo apt-get install vector
+
+-- upgrade vector
+sudo apt-get upgrade vector
+
+-- uninstall vector
+sudo apt remove vector
+
+sudo nano /etc/vector/vector.yaml
+
+
+_______________________
+
+-- Viewing Linux login history
+Linux is very good at keeping logs of everything that goes on your system. Quite naturally, it also stores logs about login and login attempts. The login information is stored in three files, wtmp, utmp and btmp:
+
+/var/log/wtmp – Logs of last login sessions
+/var/run/utmp – Logs of the current login sessions
+/var/log/btmp – Logs of the bad login attempts
+
+
+-- view history of all logged users
+last
+
+-- view login history of a specific user
+last <username>
+
+-- display ip address instead of hostname
+last -i
+
+-- display only last N logins
+last -N
+
+-- View all the bad login attempts 
+last -f /var/log/btmp
+or
+lastb
+
