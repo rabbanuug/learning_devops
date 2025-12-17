@@ -1,0 +1,3 @@
+ip a                  # Show IP addresses
+ping google.com       # Test network
+nmcli dev status      # Show network devices

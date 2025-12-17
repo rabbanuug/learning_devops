@@ -1,0 +1,5 @@
+sudo yum update           # Update all packages
+sudo yum install pkg      # Install package
+sudo yum remove pkg       # Remove package
+yum remove openssh-server
+sudo yum search keyword   # Search package

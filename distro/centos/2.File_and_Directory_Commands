@@ -1,0 +1,10 @@
+ls                # List files and directories
+ls -l             # List with details
+cd /path          # Change directory
+pwd               # Show current directory
+mkdir new_dir     # Create directory
+rm file.txt       # Delete file
+rm -r dir/        # Delete directory and its contents
+cp file1 file2    # Copy files
+mv old new        # Rename or move
+touch file.txt    # Create empty file

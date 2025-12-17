@@ -1,0 +1,7 @@
+uname -r          # Show kernel version
+hostname          # Display system hostname
+uptime            # Show how long the system has been running
+top               # Real-time system processes
+free -h           # Display RAM usage
+df -h             # Show disk space usage
+lsblk

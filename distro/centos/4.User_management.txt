@@ -1,0 +1,6 @@
+whoami            # Current user
+id                # Show UID, GID
+adduser john      # Add user
+passwd john       # Set password
+su - john         # Switch user
+usermod -aG wheel john   # Add user to sudo group (admin rights)

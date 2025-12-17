@@ -1,0 +1,6 @@
+systemctl status service     # Check service status
+systemctl start service      # Start service
+systemctl stop service       # Stop service
+systemctl restart service    # Restart service
+ps aux                       # View all processes
+kill PID                     # Kill process by ID
