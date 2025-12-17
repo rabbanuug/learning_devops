@@ -1,0 +1,49 @@
+The Nautilus DevOps team has been creating a couple of services on AWS cloud. They have been breaking down the migration into smaller tasks, allowing for better control, risk mitigation, and optimization of resources throughout the migration process. Recently they came up with requirements mentioned below.
+
+There is an instance named xfusion-ec2 and an elastic-ip named xfusion-ec2-eip in us-east-1 region. Attach the xfusion-ec2-eip elastic-ip to the xfusion-ec2 instance.
+
+
+
+Use below given AWS Credentials: (You can run the showcreds command on aws-client host to retrieve these credentials)
+
+Console URL	https://627634217520.signin.aws.amazon.com/console?region=us-east-1
+Username	kk_labs_user_873418
+Password	o!C0ZiMG!D1m
+Start Time	Wed Dec 17 09:29:10 UTC 2025
+End Time	Wed Dec 17 10:29:10 UTC 2025
+
+Notes:
+
+Create the resources only in us-east-1 region.
+
+Solution:
+
+# 1. Find the Instance ID for xfusion-ec2
+INSTANCE_ID=$(aws ec2 describe-instances \
+    --filters "Name=tag:Name,Values=xfusion-ec2" \
+    --query "Reservations[0].Instances[0].InstanceId" \
+    --output text \
+    --region us-east-1)
+
+# 2. Find the Allocation ID for xfusion-ec2-eip
+ALLOCATION_ID=$(aws ec2 describe-addresses \
+    --filters "Name=tag:Name,Values=xfusion-ec2-eip" \
+    --query "Addresses[0].AllocationId" \
+    --output text \
+    --region us-east-1)
+
+echo "Instance ID: $INSTANCE_ID"
+echo "Allocation ID: $ALLOCATION_ID"
+
+# 3. Associate the Elastic IP with the EC2 Instance
+aws ec2 associate-address \
+    --instance-id $INSTANCE_ID \
+    --allocation-id $ALLOCATION_ID \
+    --region us-east-1
+
+# 4. Verify the association
+aws ec2 describe-instances \
+    --instance-ids $INSTANCE_ID \
+    --query "Reservations[0].Instances[0].PublicIpAddress" \
+    --output text \
+    --region us-east-1
