@@ -1,3 +1,20 @@
+https://www.learnlinux.tv/getting-started-with-ansible-01-introduction/
+https://www.learnlinux.tv/getting-started-with-ansible-02-ssh-overview-setup/
+https://www.learnlinux.tv/getting-started-with-ansible-03-setting-up-the-git-repo/
+https://www.learnlinux.tv/getting-started-with-ansible-04-executing-ad-hoc-commands/
+https://www.learnlinux.tv/getting-started-with-ansible-05-running-elevated-commands/
+https://www.learnlinux.tv/getting-started-with-ansible-06-writing-our-first-playbook/
+https://www.learnlinux.tv/getting-started-with-ansible-07-the-when-conditional/
+https://www.learnlinux.tv/getting-started-with-ansible-08-improving-your-playbook/
+https://www.learnlinux.tv/getting-started-with-ansible-09-targeting-specific-nodes/
+https://www.learnlinux.tv/getting-started-with-ansible-10-tags/
+https://www.learnlinux.tv/getting-started-with-ansible-11-managing-files/
+https://www.learnlinux.tv/getting-started-with-ansible-12-managing-services/
+https://www.learnlinux.tv/getting-started-with-ansible-13-managing-users/
+https://www.learnlinux.tv/getting-started-with-ansible-14-roles/
+https://www.learnlinux.tv/getting-started-with-ansible-15-host-variables/
+https://www.learnlinux.tv/getting-started-with-ansible-16-templates/
+
 This is awesome Ansible repo
 
 keep all the machines name same as ansible control machine.
