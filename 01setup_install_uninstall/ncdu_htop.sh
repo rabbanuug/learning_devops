@@ -1,0 +1,1 @@
+sudo nala install -y ncdu htop jq

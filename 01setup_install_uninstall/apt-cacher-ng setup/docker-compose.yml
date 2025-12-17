@@ -1,0 +1,23 @@
+services:
+  apt-cacher-ng:
+    # We will use a standard, well-maintained image
+    image: sameersbn/apt-cacher-ng
+    container_name: apt-cacher-ng
+    
+    # Port 3142 is the default for Apt-Cacher-NG
+    ports:
+      # Maps host port 3142 to container port 3142
+      - "3142:3142" 
+      
+    # CRITICAL: This maps the container's cache directory 
+    # to the persistent 'apt_cache_volume' defined below.
+    volumes:
+      - apt_cache_volume:/var/cache/apt-cacher-ng
+      
+    # Ensures the service restarts automatically, 
+    # unless you explicitly stop it.
+    restart: unless-stopped
+
+# Define the named volume for persistence
+volumes:
+  apt_cache_volume:
