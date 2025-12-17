@@ -1,4 +1,3 @@
-Infrastructure Details¶
 Server 	Name	IP	Hostname				User	Password	Purpose
 stapp01	172.16.238.10	stapp01.stratos.xfusioncorp.com		tony	Ir0nM@n		Nautilus App 1
 stapp02	172.16.238.11	stapp02.stratos.xfusioncorp.com		steve	Am3ric@		Nautilus App 2
@@ -11,15 +10,7 @@ stmail01 172.16.238.17	stmail01.stratos.xfusioncorp.com	groot	Gr00T123	Nautilus 
 jump_host	Dynamic	jump_host.stratos.xfusioncorp.com	thor	mjolnir123	Jump Server to Access Stork DC
 jenkins	172.16.238.19	jenkins.stratos.xfusioncorp.com		jenkins	j@rv!s		Jenkins Server for CI/CD
 
-ssh tony@stapp01 -o StrictHostKeyChecking=no
-ssh steve@stapp02 -o StrictHostKeyChecking=no
-ssh banner@stapp03 -o StrictHostKeyChecking=no
-
-ssh natasha@ststor01 -o StrictHostKeyChecking=no
-
 # using sshpass
-sshpass -p 'Bl@kW' ssh -o StrictHostKeyChecking=no  natasha@172.16.238.15
-
 sshpass -p 'Ir0nM@n'    ssh tony@stapp01     -o StrictHostKeyChecking=no
 sshpass -p 'Am3ric@'    ssh steve@stapp02    -o StrictHostKeyChecking=no
 sshpass -p 'BigGr33n'   ssh banner@stapp03   -o StrictHostKeyChecking=no
