@@ -1,0 +1,23 @@
+In a bid to automate backup processes, the xFusionCorp Industries sysadmin team has developed a new  script named xfusioncorp.sh. While the script has been distributed to all necessary servers, it lacks executable permissions on App Server 2 within the Stratos Datacenter.
+
+Your task is to grant executable permissions to the /tmp/xfusioncorp.sh script on App Server 2. Additionally, ensure that all users have the capability to execute it.
+
+-----------
+Grant Executable Permissions: Once logged in, use sudo with the chmod command. The simplest way to grant execute permission to all users is using the symbolic mode a+x or the octal mode 755 (assuming you want to keep read/write permissions for the owner).
+
+Option A: Symbolic Mode (a+x)
+This adds executable permission (+x) for all users (owner, group, others).
+
+sudo chmod a+x /tmp/xfusioncorp.sh
+
+Option B: Octal Mode (755) (Recommended)
+This sets permissions to rwxr-xr-x (Owner: read/write/execute, Group: read/execute, Others: read/execute). This is a common, secure default for executables.
+
+sudo chmod 755 /tmp/xfusioncorp.sh
+
+
+Verification: Verify the permissions using the ls -l command:
+
+ls -l /tmp/xfusioncorp.sh
+
+The output should now show x in all three permission groups (e.g., -rwxrwxrwx or -rwxr-xr-x).
