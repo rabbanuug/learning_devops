@@ -1,0 +1,65 @@
+The Nautilus DevOps team is strategizing the migration of a portion of their infrastructure to the AWS cloud. Recognizing the scale of this undertaking, they have opted to approach the migration in incremental steps rather than as a single massive transition. To achieve this, they have segmented large tasks into smaller, more manageable units.
+
+For this task, create an EC2 instance with following requirements:
+
+1) The name of the instance must be xfusion-ec2.
+2) You can use the Amazon Linux AMI to launch this instance.
+3) The Instance type must be t2.micro.
+4) Create a new RSA key pair named xfusion-kp.
+5) Attach the default (available by default) security group.
+
+Use below given AWS Credentials: (You can run the showcreds command on aws-client host to retrieve these credentials)
+
+Console URLhttps://136553899129.signin.aws.amazon.com/console?region=us-east-1Usernamekk_labs_user_244924PasswordR!F5pyKm94lbStart TimeFri Dec 12 05:22:53 UTC 2025End TimeFri Dec 12 06:22:53 UTC 2025
+
+Notes:
+Create the instance in us-east-1 region.
+
+Solution:
+🚀 Step 1: Create the RSA Key Pair
+First create the required RSA key pair named xfusion-kp and save the private key locally.
+
+aws ec2 create-key-pair \
+    --key-name xfusion-kp \
+    --key-type rsa \
+    --query 'KeyMaterial' \
+    --output text > xfusion-kp.pem \
+    --region us-east-1
+
+Security Note: After running the command above, ensure set the correct permissions on the private key file:
+
+chmod 400 xfusion-kp.pem
+
+🔍 Step 2: Find the Amazon Linux 2 AMI ID
+To ensure the latest Amazon Linux AMI, query the public images owned by Amazon. find the ImageId for the Amazon Linux 2 OS.
+
+AMI_ID=$(aws ec2 describe-images \
+    --owners amazon \
+    --filters 'Name=name,Values=amzn2-ami-hvm-*-x86_64-gp2' 'Name=state,Values=available' \
+    --query 'sort_by(Images, &CreationDate)[-1].ImageId' \
+    --output text \
+    --region us-east-1)
+
+echo "Found Amazon Linux AMI ID: $AMI_ID"
+
+💻 Step 3: Launch the EC2 Instance
+Now launch the instance using the variables established above, including the t2.micro type, the newly created xfusion-kp key, and applying the required name tag. By not specifying a Security Group ID, the instance will automatically attach the default security group for the VPC.
+
+aws ec2 run-instances \
+    --image-id $AMI_ID \
+    --count 1 \
+    --instance-type t2.micro \
+    --key-name xfusion-kp \
+    --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=xfusion-ec2}]' \
+    --region us-east-1
+
+✅ Verification
+Verify the instance is launching and check its details using the following command:
+
+aws ec2 describe-instances \
+    --filters Name=tag:Name,Values=xfusion-ec2 \
+    --query 'Reservations[0].Instances[0].{State:State.Name,Type:InstanceType,KeyName:KeyName}' \
+    --output table \
+    --region us-east-1
+
+Output will confirm the required specifications:
