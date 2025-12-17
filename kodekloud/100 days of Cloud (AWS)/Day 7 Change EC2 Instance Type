@@ -1,0 +1,117 @@
+During the migration process, the Nautilus DevOps team created several EC2 instances in different regions. They are currently in the process of identifying the correct resources and utilization and are making continuous changes to ensure optimal resource utilization. Recently, they discovered that one of the EC2 instances was underutilized, prompting them to decide to change the instance type. Please make sure the Status check is completed (if its still in Initializing state) before making any changes to the instance.
+
+1) Change the instance type from t2.micro to t2.nano for nautilus-ec2 instance.
+
+2) Make sure the ec2 instance nautilus-ec2 is in running state after the change.
+
+Use below given AWS Credentials: (You can run the showcreds command on aws-client host to retrieve these credentials)
+
+Console URL	https://392217403320.signin.aws.amazon.com/console?region=us-east-1
+Username	kk_labs_user_907473
+Password	9V!BI%7DjfJj
+Start Time	Sat Dec 13 14:40:05 UTC 2025
+End Time	Sat Dec 13 15:40:05 UTC 2025
+
+Notes:
+
+Create the resources only in us-east-1 region.
+
+## Solution:
+~ on ☁️  (us-east-1) ➜  # 1. Retrieve the Instance ID and store it in a variable
+INSTANCE_ID=$(aws ec2 describe-instances \
+    --filters "Name=tag:Name,Values=nautilus-ec2" \
+    --query "Reservations[0].Instances[0].InstanceId" \
+    --output text \
+    --region us-east-1)
+
+echo "Instance ID for nautilus-ec2 is: $INSTANCE_ID"
+
+# 2. Wait for the instance status checks to pass (Status is 'ok')
+echo "Waiting for instance status checks to complete (Status: ok)..."
+aws ec2 wait instance-status-ok --instance-ids $INSTANCE_ID --region us-east-1
+echo "Status check passed. Proceeding with instance type change."
+Instance ID for nautilus-ec2 is: i-03746db0cd54b823f
+Waiting for instance status checks to complete (Status: ok)...
+Status check passed. Proceeding with instance type change.
+
+~ on ☁️  (us-east-1) ➜  aws ec2 wait instance-status-ok --instance-ids $INSTANCE_ID --region us-east-1
+
+~ on ☁️  (us-east-1) ➜  # 1. Stop the instance
+aws ec2 stop-instances --instance-ids $INSTANCE_ID --region us-east-1
+echo "Instance stopping..."
+
+# 2. Wait until the instance is completely stopped
+aws ec2 wait instance-stopped --instance-ids $INSTANCE_ID --region us-east-1
+echo "Instance is stopped. Current state: stopped."
+{
+    "StoppingInstances": [
+        {
+            "InstanceId": "i-03746db0cd54b823f",
+            "CurrentState": {
+                "Code": 64,
+                "Name": "stopping"
+            },
+            "PreviousState": {
+                "Code": 16,
+                "Name": "running"
+            }
+        }
+    ]
+}
+Instance stopping...
+
+Instance is stopped. Current state: stopped.
+
+~ on ☁️  (us-east-1) ➜  
+
+~ on ☁️  (us-east-1) ➜  
+
+~ on ☁️  (us-east-1) ➜  aws ec2 modify-instance-attribute \
+    --instance-id $INSTANCE_ID \
+    --instance-type "{\"Value\": \"t2.nano\"}" \
+    --region us-east-1
+
+echo "Instance type successfully changed to t2.nano."
+Instance type successfully changed to t2.nano.
+
+~ on ☁️  (us-east-1) ➜  # 1. Start the instance
+aws ec2 start-instances --instance-ids $INSTANCE_ID --region us-east-1 
+echo "Instance starting..."
+
+# 2. Wait until the instance is running
+aws ec2 wait instance-running --instance-ids $INSTANCE_ID --region us-east-1
+echo "Instance is running. New state: running."
+
+# 3. Verification step
+aws ec2 describe-instances \
+    --instance-ids $INSTANCE_ID \
+    --query "Reservations[0].Instances[0].{State:State.Name,Type:InstanceType}" \
+    --output table \
+    --region us-east-1
+{
+    "StartingInstances": [
+        {
+            "InstanceId": "i-03746db0cd54b823f",
+            "CurrentState": {
+                "Code": 0,
+                "Name": "pending"
+            },
+            "PreviousState": {
+                "Code": 80,
+                "Name": "stopped"
+            }
+        }
+    ]
+}
+Instance starting...
+Instance is running. New state: running.
+------------------------
+|   DescribeInstances  |
++----------+-----------+
+|   State  |   Type    |
++----------+-----------+
+|  running |  t2.nano  |
++----------+-----------+
+
+## Solution:
+# https://www.youtube.com/watch?v=KfRygx8Xqpw&start=1
