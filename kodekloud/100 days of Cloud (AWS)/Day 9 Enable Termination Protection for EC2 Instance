@@ -1,0 +1,11 @@
+INSTANCE_ID=$(aws ec2 describe-instances \
+    --filters "Name=tag:Name,Values=nautilus-ec2" \
+    --query "Reservations[0].Instances[0].InstanceId" \
+    --output text \
+    --region us-east-1)
+echo "The Instance ID for nautilus-ec2 is: $INSTANCE_ID"
+
+aws ec2 modify-instance-attribute \
+    --instance-id $INSTANCE_ID \
+    --disable-api-termination \
+    --region us-east-1
