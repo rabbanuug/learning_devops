@@ -19,3 +19,14 @@ ssh natasha@ststor01 -o StrictHostKeyChecking=no
 
 # using sshpass
 sshpass -p 'Bl@kW' ssh -o StrictHostKeyChecking=no  natasha@172.16.238.15
+
+sshpass -p 'Ir0nM@n'    ssh tony@stapp01     -o StrictHostKeyChecking=no
+sshpass -p 'Am3ric@'    ssh steve@stapp02    -o StrictHostKeyChecking=no
+sshpass -p 'BigGr33n'   ssh banner@stapp03   -o StrictHostKeyChecking=no
+sshpass -p 'Mischi3f'   ssh loki@stlb01      -o StrictHostKeyChecking=no
+sshpass -p 'Sp!dy'      ssh peter@stdb01     -o StrictHostKeyChecking=no
+sshpass -p 'Bl@kW'      ssh natasha@ststor01 -o StrictHostKeyChecking=no
+sshpass -p 'H@wk3y3'    ssh clint@stbkp01    -o StrictHostKeyChecking=no
+sshpass -p 'Gr00T123'   ssh groot@stmail01   -o StrictHostKeyChecking=no
+sshpass -p 'mjolnir123' ssh thor@jump_host   -o StrictHostKeyChecking=no
+sshpass -p 'j@rv!s'     ssh jenkins@jenkins  -o StrictHostKeyChecking=no
