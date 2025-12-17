@@ -1,0 +1,14 @@
+thor@jumphost ~$ sshpass -p '****' ssh banner@stapp03 -o StrictHostKeyChecking=no
+Warning: Permanently added 'stapp03' (ED25519) to the list of known hosts.
+[banner@stapp03 ~]$ docker pull nginx:alpine
+alpine: Pulling from library/nginx
+014e56e61396: Pull complete 
+...
+Digest: sha256:289decab414250121a93c3f1b8316b9c69906de3a4993757c424cb964169ad42
+Status: Downloaded newer image for nginx:alpine
+docker.io/library/nginx:alpine
+[banner@stapp03 ~]$ docker run -d --name nginx_3 nginx:alpine
+8d38e705567feb1136a6da1866bef45f5d4d60717a786ee788b721c019bba343
+[banner@stapp03 ~]$ docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS         PORTS     NAMES
+8d38e705567f   nginx:alpine   "/docker-entrypoint.…"   4 seconds ago   Up 2 seconds   80/tcp    nginx_3
