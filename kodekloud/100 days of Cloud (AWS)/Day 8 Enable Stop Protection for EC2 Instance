@@ -1,0 +1,51 @@
+To enable Stop Protection (also known as API stop protection) for your EC2 instance named nautilus-ec2, you must first retrieve its Instance ID and then modify the instance attribute.
+Stop protection prevents the instance from being stopped via the AWS Console, CLI, or API, which is a key safety measure for critical infrastructure.
+🚀 Step 1: Retrieve the Instance ID
+Run this command to find the InstanceId of the instance tagged with the name nautilus-ec2.
+
+INSTANCE_ID=$(aws ec2 describe-instances \
+    --filters "Name=tag:Name,Values=datacenter-ec2" \
+    --query "Reservations[0].Instances[0].InstanceId" \
+    --output text \
+    --region us-east-1)
+echo "The Instance ID for nautilus-ec2 is: $INSTANCE_ID"
+
+🛡️ Step 2: Enable Stop Protection
+Use the modify-instance-attribute command to enable the disableApiStop attribute. When this is set to true, stop requests will be denied.
+
+aws ec2 modify-instance-attribute \
+    --instance-id $INSTANCE_ID \
+    --disable-api-stop \
+    --region us-east-1
+
+#error 1: 
+An error occurred (UnauthorizedOperation) when calling the ModifyInstanceAttribute operation: You are not authorized to perform this operation. User: arn:aws:iam::795432845091:user/kk_labs_user_329558 is not authorized to perform: ec2:ModifyInstanceAttribute on resource: arn:aws:ec2:us-east-1:795432845091:instance/i-02db2cbf11bf2e795 because no identity-based policy allows the ec2:ModifyInstanceAttribute action. Encoded authorization failure message: GkTkCkc1_VFrPm-tmE9hJlm___rGttqeTUWHhiUGjH8EhASgH1ubNkq4BoSbqecnRtHDAB62TkoJ9B6cALzlhLklDX7Yn-3YmLd-00w30Nh2rbcH3xfdx7_fmDI81itoy_eKvcU1trPo6vMQPZckaDANYWOgtNDsL1WhgYiI2WQoZ_ygMSWh-hAkRM7sEZx4SbSAKlDBM7VYroYGmWlQWxbpf7YoiDzBaievDB--W4OX7OzUznIkMtZnYf1kvYbjrXCsk7XMnjL7xLGIFTu4InDTm9M9q2-P2LmoagnENSe4FMg7Jvt7ca1ShdpGYpVoa_yFaZGYKcYKWCma4ATYgWpGnrew1P8ZsHP94OltmhwyvASHaHIcbAFp1YmJlHtjtrqPh4QkHVcr7KcQz9EI6zNti-9ZEz4LrtQQPV_paOuc48A7kh3sTBn1ZrptVMcng2vWdfFt0CW4rLXaSdPuWy-JQuJ1Osl-ivWiSog-DZaFEpQYs2c73OvXTNBU1MnTm-qN2FStoPF-betezbHtOGFvuJvmMfrRt00msvhnWFozTdJHLujjd5e03bksqdwtsUcuiwve53ng0SfA1IhUH9_Ci1JwrqhKLSHNFHFNFrjRd9h_vZ6_7pjYRSfiTTr-gep886AW1GbnJVLX8KehMLobQa-zm12Xzq0VyPhL7r-WWwykWnNXE1z9iVUbfT6nCY2BJnslkFgAhi_CVc2EKfbtfxoLqyH_sZ5V9h2XJA7nQqPdEElu2XsZkBRuJP5C0EnqXTYEvnTQ6HVt4NgMDNtjU2zCbHVXFxGJQV2ksBjNvWfehKFZNgV__dir7UNnKCME12FFAOW6fp6gSqEEzSS-EJYRpSqUGTW1iZHvsFEqNjCCQJl1epaG7lWF8eGtDC_EnS5u3yAq7wnF7yTM
+
+
+#Error 1's solution and error 2:
+~ on ☁️  (us-east-1) ✖ aws ec2 modify-instance-attribute \
+    --instance-id $INSTANCE_ID \
+    --disable-api-termination \
+    --region us-east-1
+
+An error occurred (AuthFailure) when calling the ModifyInstanceAttribute operation: AWS was not able to validate the provided access credentials
+
+
+Note: If the command is successful, AWS will return no output.
+
+🔍 Step 3: Verify the Setting
+To confirm that stop protection is now active, you can query the instance attribute:
+
+aws ec2 describe-instance-attribute \
+    --instance-id $INSTANCE_ID \
+    --attribute disableApiStop \
+    --query "DisableApiStop.Value" \
+    --region us-east-1
+
+Expected Output: true
+
+Important Distinction
+
+Stop Protection (disableApiStop): Prevents someone from stopping the instance. This is useful for keeping services online.
+
+Termination Protection (disableApiTermination): Prevents someone from deleting/terminating the instance.
