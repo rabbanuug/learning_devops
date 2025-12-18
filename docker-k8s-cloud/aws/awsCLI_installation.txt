@@ -1,0 +1,13 @@
+#### windows
+msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2.msi
+
+#### ubuntu
+curl "https://awscli.amazonaws.com/awscli-exe-linux-aarch64.zip" -o "awscliv2.zip"
+sudo apt update && sudo apt install unzip
+unzip awscliv2.zip
+sudo ./aws/install
+
+# rm -rf aws awscliv2.zip
+
+aws --version
+

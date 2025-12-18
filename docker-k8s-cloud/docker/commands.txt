@@ -1,0 +1,9 @@
+docker compose up -d
+
+docker exec -it ubuntu bash
+docker exec -it arch bash
+
+docker stop <container_id> or <container_name>
+docker start <container_id> 
+
+docker restart <container_id> or <container_name>

@@ -1,0 +1,1 @@
+echo 'Acquire::http::Proxy "http://localhost:3142";' | sudo tee /etc/apt/apt.conf.d/00aptproxy

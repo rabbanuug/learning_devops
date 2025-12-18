@@ -1,0 +1,4 @@
+# chatgpt (map) : https://chatgpt.com/g/g-p-67d9c917afa8819182e4bc14ae699799-devops/c/684ef27a-c9c8-800d-a241-107a91ba7da6
+
+sudo chown -R soft-tech:www-data /var/www/softtech/dist/
+sudo chmod -R 755 /var/www/softtech/dist/

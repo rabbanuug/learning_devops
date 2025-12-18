@@ -1,0 +1,65 @@
+Building wheels for collected packages: mysqlclient, psycopg2
+  Building wheel for mysqlclient (pyproject.toml) ... done
+  Created wheel for mysqlclient: filename=mysqlclient-2.2.7-cp310-cp310-linux_x86_64.whl size=125542 sha256=f07bedd1cf83833d1a9b552ca13db65d1d86f0bb740d0bfab9256dfa4f35378f
+  Stored in directory: /home/edu-backend/.cache/pip/wheels/18/f8/c5/2cbcf63ee58e13dfdef860cbe8378632758d8dfe72804f7b2c
+  Building wheel for psycopg2 (pyproject.toml) ... error
+  error: subprocess-exited-with-error
+  
+  × Building wheel for psycopg2 (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [48 lines of output]
+      /tmp/pip-build-env-y5p21kzi/overlay/lib/python3.10/site-packages/setuptools/dist.py:759: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+      !!
+      
+              ********************************************************************************
+              Please consider removing the following classifiers in favor of a SPDX license expression:
+      
+              License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)
+      
+              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+              ********************************************************************************
+      
+      !!
+        self._finalize_license_expression()
+      running bdist_wheel
+      running build
+      running build_py
+      creating build/lib.linux-x86_64-cpython-310/psycopg2
+      copying lib/_range.py -> build/lib.linux-x86_64-cpython-310/psycopg2
+      copying lib/_json.py -> build/lib.linux-x86_64-cpython-310/psycopg2
+      copying lib/errorcodes.py -> build/lib.linux-x86_64-cpython-310/psycopg2
+      copying lib/pool.py -> build/lib.linux-x86_64-cpython-310/psycopg2
+      copying lib/_ipaddress.py -> build/lib.linux-x86_64-cpython-310/psycopg2
+      copying lib/sql.py -> build/lib.linux-x86_64-cpython-310/psycopg2
+      copying lib/extras.py -> build/lib.linux-x86_64-cpython-310/psycopg2
+      copying lib/errors.py -> build/lib.linux-x86_64-cpython-310/psycopg2
+      copying lib/__init__.py -> build/lib.linux-x86_64-cpython-310/psycopg2
+      copying lib/tz.py -> build/lib.linux-x86_64-cpython-310/psycopg2
+      copying lib/extensions.py -> build/lib.linux-x86_64-cpython-310/psycopg2
+      running build_ext
+      building 'psycopg2._psycopg' extension
+      creating build/temp.linux-x86_64-cpython-310/psycopg
+      x86_64-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fstack-protector-strong -Wformat -Werror=format-security -g -fwrapv -O2 -fPIC "-DPSYCOPG_VERSION=2.9.10 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=140018 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/home/edu-backend/bedrock/imranslab-edu-Backend/.env/include -I/usr/include/python3.10 -I. -I/usr/include/postgresql -I/usr/include/postgresql/14/server -I/usr/include/libxml2 -c psycopg/adapter_asis.c -o build/temp.linux-x86_64-cpython-310/psycopg/adapter_asis.o -Wdeclaration-after-statement
+      In file included from psycopg/adapter_asis.c:28:
+      ./psycopg/psycopg.h:36:10: fatal error: libpq-fe.h: No such file or directory
+         36 | #include <libpq-fe.h>
+            |          ^~~~~~~~~~~~
+      compilation terminated.
+      
+      It appears you are missing some prerequisite to build the package from source.
+      
+      You may install a binary package by installing 'psycopg2-binary' from PyPI.
+      If you want to install psycopg2 from source, please install the packages
+      required for the build and try again.
+      
+      For further information please check the 'doc/src/install.rst' file (also at
+      <https://www.psycopg.org/docs/install.html>).
+      
+      error: command '/usr/bin/x86_64-linux-gnu-gcc' failed with exit code 1
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for psycopg2
+Successfully built mysqlclient
+Failed to build psycopg2
+ERROR: Failed to build installable wheels for some pyproject.toml based projects (psycopg2)

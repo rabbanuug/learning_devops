@@ -1,0 +1,15 @@
+https://chatgpt.com/g/g-p-67d9c917afa8819182e4bc14ae699799-devops/c/68516dfc-0844-800d-a140-2d8a875022ba
+
+ssh elk@192.168.2.173 -i /home/sky/Documents/ssh-secret-keys/id_ed25519 -o StrictHostKeyChecking=no
+ssh gm_rabbani@192.168.2.213 -i /home/sky/Documents/ssh-secret-keys/id_ed25519 -o StrictHostKeyChecking=no
+ssh soft-tech@192.168.2.64 -i /home/sky/Documents/ssh-secret-keys/id_ed25519 -o StrictHostKeyChecking=no
+ssh sites@sites -i /home/sky/Documents/ssh-secret-keys/id_ed25519 -o StrictHostKeyChecking=no
+ssh edu-backend@192.168.2.27 -i /home/sky/Documents/ssh-secret-keys/id_ed25519 -o StrictHostKeyChecking=no
+
+
+# Without secret key
+ssh grafana@192.168.2.48 -o StrictHostKeyChecking=no
+ssh prometheus@192.168.2.42 -o StrictHostKeyChecking=no
+ssh sftp@192.168.2.206 -o StrictHostKeyChecking=no
+ssh root@192.168.2.133 -o StrictHostKeyChecking=no # backupvms, montrealbackup
+

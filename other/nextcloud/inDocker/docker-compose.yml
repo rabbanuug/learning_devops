@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  db:
+    image: mariadb:10.11
+    container_name: nextcloud-db
+    restart: unless-stopped
+    volumes:
+      - ./data/db:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=StrongRootPass!
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      - MYSQL_PASSWORD=NextcloudDBPass!
+
+  redis:
+    image: redis:7-alpine
+    container_name: nextcloud-redis
+    restart: unless-stopped
+    volumes:
+      - ./data/redis:/data
+
+  app:
+    image: nextcloud:29-apache
+    container_name: nextcloud-app
+    depends_on:
+      - db
+      - redis
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    volumes:
+      - ./data/html:/var/www/html
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      - MYSQL_PASSWORD=NextcloudDBPass!
+      - REDIS_HOST=redis
+      - NEXTCLOUD_TRUSTED_DOMAINS=localhost,192.168.0.212

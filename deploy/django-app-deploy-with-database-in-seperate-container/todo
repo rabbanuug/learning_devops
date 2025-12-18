@@ -1,0 +1,82 @@
+# install latest python
+sudo apt update
+sudo apt install -y python3 python3-pip python3-venv
+# Create a virtual environment
+python3 -m venv .env
+# Activate the virtual environment
+. .env/bin/activate
+
+# Upgrade pip to the latest version
+pip install --upgrade pip
+
+sudo apt update
+sudo apt install -y pkg-config default-libmysqlclient-dev build-essential libpq-dev
+
+pip install -r requirements.txt
+# Run migrations
+
+# Create a postgres database with given details below
+
+# 'NAME': 'imranslab-edu',
+# 'USER': 'postgres',
+# 'PASSWORD': 'postgres',
+# 'HOST': "localhost",
+# 'PORT': "5432",
+
+
+# Install PostgreSQL
+sudo apt install -y postgresql \
+    postgresql-contrib
+# Start PostgreSQL service
+sudo systemctl start postgresql
+# Enable PostgreSQL to start on boot
+sudo systemctl enable postgresql
+# Switch to the postgres user
+sudo -i -u postgres
+# Create a new PostgreSQL user
+# You can skip this step if you want to use the default postgres user
+# sudo -u postgres createuser --interactive
+# Create a new PostgreSQL user with password
+# You can skip this step if you want to use the default postgres user
+sudo -u postgres psql -c "ALTER USER
+# Create a database
+# sudo -u postgres psql -c "CREATE DATABASE imranslab_edu;"
+sudo -u postgres psql -c "CREATE DATABASE \"imranslab-edu\";" # Note: Use quotes if your database name contains a dash (-).
+sudo -u postgres psql -c "CREATE USER postgres WITH PASSWORD 'postgres';"
+
+
+
+
+python manage.py makemigrations && \
+python manage.py migrate && \
+python manage.py createsuperuser
+# Run the Django development server
+python manage.py runserver
+# To run the server on a specific IP and port, use:
+# python manage.py runserver 0.0.0.0:8000
+# To run the server in the background, you can use:
+# nohup python manage.py runserver
+# To stop the server, you can use:
+# pkill -f runserver
+# or
+# ps aux | grep runserver
+# and then kill the process using:
+# kill <PID>
+
+# allow the firewall to allow traffic on port 8000
+sudo ufw allow 8000/tcp
+# To access the Django application, you can use the following command:
+
+# To access the Django application, open a web browser and go to:
+# http://localhost:8000
+
+
+sudo systemctl restart imranslab-django.service
+
+
+
+docker compose -f docker-compose.postgres.yml -f docker-compose.django-app.yml up --build
+
+docker compose -f docker-compose.django-app.yml up --build
+
+sudo chown -R $USER:$USER postgresql/data

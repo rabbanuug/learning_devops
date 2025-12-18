@@ -1,0 +1,19 @@
+services:
+  apt-cacher-ng:
+    build: .
+    container_name: apt-cacher-ng
+    restart: unless-stopped
+    ports:
+      - "3142:3142"
+    volumes:
+      # - ./apt-cacher-ng/config:/etc/apt-cacher-ng  
+      # - ./apt-cacher-ng/logs:/var/log/apt-cacher-ng
+      - apt-cacher-ng:/var/cache/apt-cacher-ng
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3142/acng-report.html"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  apt-cacher-ng:

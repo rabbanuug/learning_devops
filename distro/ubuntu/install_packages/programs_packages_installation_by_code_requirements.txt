@@ -1,0 +1,16 @@
+1. Install latest version
+    a. Automatically detect latest version
+    b. Don't use snap or old version.
+    c. Use LTS version if available.
+2. No interaction can be prompted at the time of installation
+    a. will not face any problem if i execute script as sudo or normal user
+        i. if need sudo permission, then it will take permission at starting of execution.
+        ii. install latest and lts (if available) 
+3. Check if this program actually give any launcher or not
+    a. if they give then fine, add them properly.
+    b. else no problem.
+    c. If the program provide launcher then
+        i. create a launcher which i can see in the application menu
+        ii. if launcher not provided, then no problem
+        iii. i see htop from apt provide a launcher in thee application menu automatically.
+        

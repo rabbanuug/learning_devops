@@ -1,0 +1,62 @@
+jenkins-automation
+11386b742fe88e89d19f7cdb5dcf4c74eb
+
+# I want to add a new jenkins agent to my jenkins server.
+# I need to give a name for new agent, and I need the secret key for the agent.
+# I will use the jenkins api to create a new agent and get the secret key.
+
+# commands to create a new jenkins agent
+# 1. Create a new agent in jenkins
+# 2. Get the secret key for the new agent
+# 3. Use the secret key to connect the agent to the jenkins server  
+# 4. Verify the agent is connected to the jenkins server
+
+#!/bin/bash
+
+# Jenkins server details
+JENKINS_URL="https://jenkins.imranslab.org"
+JENKINS_USER="imranslab_buildcommander"
+JENKINS_API_TOKEN="11386b742fe88e89d19f7cdb5dcf4c74eb"
+
+# New agent details
+AGENT_NAME="edu-backend"
+AGENT_DESCRIPTION="Auto-created agent"
+# AGENT_REMOTE_FS="/home/jenkins"
+AGENT_NUM_EXECUTORS="1"
+AGENT_LABELS="edu-backend"
+AGENT_MODE="NORMAL" # or EXCLUSIVE
+
+# 1. Create a new agent (node)
+curl -X POST "$JENKINS_URL/computer/doCreateItem" \
+  --user "$JENKINS_USER:$JENKINS_API_TOKEN" \
+  --data-urlencode "name=$AGENT_NAME" \
+  --data-urlencode "type=hudson.slaves.DumbSlave" \
+  --data-urlencode "json={
+    \"name\": \"$AGENT_NAME\",
+    \"nodeDescription\": \"$AGENT_DESCRIPTION\",
+    \"numExecutors\": \"$AGENT_NUM_EXECUTORS\",
+    \"remoteFS\": \"$AGENT_REMOTE_FS\",
+    \"labelString\": \"$AGENT_LABELS\",
+    \"mode\": \"$AGENT_MODE\",
+    \"type\": \"hudson.slaves.DumbSlave\",
+    \"retentionStrategy\": {\"stapler-class\": \"hudson.slaves.RetentionStrategy$Always\"},
+    \"nodeProperties\": {\"stapler-class-bag\": \"true\"},
+    \"launcher\": {
+      \"stapler-class\": \"hudson.slaves.JNLPLauncher\"
+    }
+  }" \
+  -H "Content-Type: application/x-www-form-urlencoded"
+
+# 2. Get the secret key for the new agent
+SECRET=$(curl -s "$JENKINS_URL/computer/$AGENT_NAME/slave-agent.jnlp" \
+  --user "$JENKINS_USER:$JENKINS_API_TOKEN" | \
+  grep -oP '(?<=<argument>)[a-f0-9]{64}(?=</argument>)' | head -n 1)
+
+echo "Agent secret key: $SECRET"
+
+# 3. Use the secret key to connect the agent (example JNLP command)
+echo "To connect the agent, run this on the agent machine:"
+echo "java -jar agent.jar -jnlpUrl $JENKINS_URL/computer/$AGENT_NAME/slave-agent.jnlp -secret $SECRET -workDir \"$AGENT_REMOTE_FS\""
+
+# 4. Verify the agent is connected
+echo "Check agent status at: $JENKINS_URL/computer/$AGENT_NAME/"

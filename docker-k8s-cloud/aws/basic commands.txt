@@ -1,0 +1,52 @@
+aws ec2 start-instances --instance-ids 'i-0e59bf2e46a19c5b7' 
+aws ec2 describe-instances --instance-ids 'i-0e59bf2e46a19c5b7' 
+
+aws ec2 stop-instances --instance-ids 'i-0e59bf2e46a19c5b7' 
+
+aws sts get-caller-identity
+
+aws configure
+Singapore - ap-southeast-1
+table formats - json, yaml, text, table
+
+
+aws configure set output json
+
+
+To change existing configuration:
+
+aws configure set output json
+
+
+To check current setting:
+
+aws configure get output
+
+
+Examples of Each Format:
+
+JSON (Recommended):
+
+aws ec2 describe-instances --output json
+
+
+YAML:
+
+aws ec2 describe-instances --output yaml
+
+Table:
+
+aws ec2 describe-instances --output table
+Text:
+
+aws ec2 describe-instances --output text
+
+# Override Per Command: You can override the default for any single command:
+
+aws ec2 describe-instances --output table
+
+# List your EBS volumes
+aws ec2 describe-volumes
+
+# Check if you have Elastic IPs
+aws ec2 describe-addresses 

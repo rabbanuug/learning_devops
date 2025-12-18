@@ -1,0 +1,6 @@
+commands/upload-to-google-drive/service_account.json
+commands/upload-to-google-drive/script3/token.json
+commands/upload-to-google-drive/script3/credentials.json
+*venv
+*.env
+*.env

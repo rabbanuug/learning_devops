@@ -1,0 +1,17 @@
+services:
+  site-monitor:
+    build: .
+    container_name: site-monitor
+    restart: unless-stopped
+    environment:
+      - SENDER_EMAIL=mimranulmap@gmail.com
+      - RECEIVER_EMAIL=mimranulmap11@gmail.com
+      - EMAIL_PASSWORD=wdknyevghhsdllzr
+    volumes:
+      - ./monitor_sites.py:/app/monitor_sites.py
+    networks:
+      - site-monitor
+
+networks:
+  site-monitor:
+    driver: bridge

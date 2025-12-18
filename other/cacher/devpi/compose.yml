@@ -1,0 +1,14 @@
+services:
+  devpi:
+    image: muccg/devpi
+    container_name: devpi
+    restart: always
+    ports:
+      - "3141:3141"
+    volumes:
+      - devpi_data:/data
+    environment:
+      - DEVPI_PASSWORD=1234
+
+volumes:
+  devpi_data:

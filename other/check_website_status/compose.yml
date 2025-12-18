@@ -1,0 +1,42 @@
+services:
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheuss
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9091:9090"
+
+  node-exporter:
+    image: quay.io/prometheus/node-exporter
+    container_name: node-exporterr
+    command:
+      - '--collector.textfile.directory=/textfile_collector'
+    volumes:
+      - ./website-checker:/textfile_collector:ro
+    ports:
+      - "9101:9100"
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafanaa
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+  checker:
+    image: curlimages/curl
+    container_name: checker
+    volumes:
+      - ./website-checker:/textfile_collector
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["while true; do /textfile_collector/monitor.sh; sleep 1; done"]
+
+volumes:
+  prometheus_data:
+  grafana_data:

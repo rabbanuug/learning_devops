@@ -1,0 +1,21 @@
+After the volume is provisioned, you need to run the following rescan commands. Learn more
+
+Rescan commands
+
+sudo dd iflag=direct if=/dev/oracleoci/oraclevda of=/dev/null count=1
+echo "1" | sudo tee /sys/class/block/`readlink /dev/oracleoci/oraclevda | cut -d'/' -f 2`/device/rescan
+
+After the volume is provisioned, for the volume resize to take effect, you need to extend the partition. Learn more
+When you change the volume performance to ultra high performance from any other performance level you need to ensure that the volume attachment is multipath-enabled. Learn more
+
+
+
+In VM, execute below commands to use full space
+sudo apt update
+sudo apt install -y cloud-guest-utils
+sudo growpart /dev/sda 1
+sudo resize2fs /dev/sda1
+
+# Now verify the size of the partition.
+df -h
+lsblk.

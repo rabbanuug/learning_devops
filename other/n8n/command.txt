@@ -1,0 +1,5 @@
+api : 8182437494:AAH3J2FSDQx_kotO78HfBRMnbXr8lu3DkN0
+
+https://api.telegram.org/bot<YourBotToken>/sendMessage?chat_id=<chatId>&text=Hello
+
+https://api.telegram.org/bot8182437494:AAH3J2FSDQx_kotO78HfBRMnbXr8lu3DkN0/getUpdates

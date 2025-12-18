@@ -4,13 +4,7 @@ There is an instance named xfusion-ec2 and an elastic-ip named xfusion-ec2-eip i
 
 
 
-Use below given AWS Credentials: (You can run the showcreds command on aws-client host to retrieve these credentials)
-
-Console URL	https://627634217520.signin.aws.amazon.com/console?region=us-east-1
-Username	kk_labs_user_873418
-Password	o!C0ZiMG!D1m
-Start Time	Wed Dec 17 09:29:10 UTC 2025
-End Time	Wed Dec 17 10:29:10 UTC 2025
+Use AWS Credentials from KodeKloud lab (run `showcreds` command on aws-client host to retrieve them)
 
 Notes:
 

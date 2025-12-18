@@ -1,0 +1,14 @@
+# copy from container to local PC
+docker cp centos:/etc/yum.repos.d ./yum.repos.d-backup
+
+# copy from local PC to container
+docker cp ./yum.repos.d-backup centos:/etc/yum.repos.d
+docker cp ./dist imranslab-edu:/usr/share/nginx/html 
+docker rclone ./dist imranslab-edu:/usr/share/nginx/html 
+
+docker cp ./config/nginx.conf imranslab-team:/etc/nginx/conf.d/default.conf
+
+# copy from container to container
+
+# enter inside the container
+docker exec -it centos bash

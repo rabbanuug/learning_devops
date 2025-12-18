@@ -5,3 +5,9 @@ Docker Engine
 Monitoring
 UptimeRobot
 Grafana Alloy
+
+-- check installed packages --
+dpkg -l
+apt list --installed
+-- check public IP --
+curl ifconfig.me

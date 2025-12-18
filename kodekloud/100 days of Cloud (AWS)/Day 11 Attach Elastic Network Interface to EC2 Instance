@@ -8,13 +8,7 @@ Please make sure instance initialisation has been completed before submitting th
 
 
 
-Use below given AWS Credentials. (You can run the showcreds command on aws-client host to retrieve these credentials)
-
-Console URL	https://889979680976.signin.aws.amazon.com/console?region=us-east-1
-Username	kk_labs_user_293834
-Password	i@arldM@C7le
-Start Time	Wed Dec 17 09:41:24 UTC 2025
-End Time	Wed Dec 17 10:41:24 UTC 2025
+Use AWS Credentials from KodeKloud lab (run `showcreds` command on aws-client host to retrieve them)
 
 Notes:
 

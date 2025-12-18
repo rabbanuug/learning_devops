@@ -1,0 +1,8 @@
+ssh jenkins1@192.168.2.175 -i /home/sky/Documents/ssh-secret-keys/id_ed25519.jenkins_master # 1
+ssh jenkins2@192.168.2.225 -i /home/sky/Documents/ssh-secret-keys/id_ed25519.jenkins_master  # 2
+ssh jenkins3@192.168.2.129 -i /home/sky/Documents/ssh-secret-keys/id_ed25519 # 3
+ssh jenkins4@192.168.2.23 -i /home/sky/Documents/ssh-secret-keys/id_ed25519 # 4
+ssh jenkins5@192.168.2.105 -i /home/sky/Documents/ssh-secret-keys/id_ed25519 # 5
+
+# Jenkins Master
+ssh jenkins-master@192.168.2.201

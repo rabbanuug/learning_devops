@@ -1,0 +1,10 @@
+# disable sleep / suspend on lid close
+sudo nano /etc/systemd/logind.conf
+
+# set these =ignore and save.
+HandleLidSwitch=ignore
+HandleLidSwitchDocked=ignore
+HandleLidSwitchExternalPower=ignore
+
+# restart
+sudo systemctl restart systemd-logind

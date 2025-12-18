@@ -1,0 +1,1 @@
+tree -I "node_modules|.git|dist|build|.next|coverage|.turbo|.cache" -a -L 3

@@ -1,6 +1,3 @@
-
-
-
 ## $5 Tech Unlocked 2021!
 [Buy and download this Book for only $5 on PacktPub.com](https://www.packtpub.com/product/mastering-bash/9781784396879)
 -----

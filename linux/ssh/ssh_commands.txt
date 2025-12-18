@@ -1,0 +1,5 @@
+ssh-keygen -t ed25519 -C "devops laptop"
+
+ssh-copy-id -i ~/.ssh/ssh-key-2025-09-08.pub deb@192.168.1.176
+
+ssh-add ~/.ssh/ssh-key-2025-09-08.key

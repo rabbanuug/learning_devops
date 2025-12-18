@@ -4,13 +4,7 @@ An instance named nautilus-ec2 and a volume named nautilus-volume already exists
 
 
 
-Use below given AWS Credentials: (You can run the showcreds command on aws-client host to retrieve these credentials)
-
-Console URL	https://078070960304.signin.aws.amazon.com/console?region=us-east-1
-Username	kk_labs_user_673848
-Password	Lz3@B^@!@nl^
-Start Time	Thu Dec 18 16:32:27 UTC 2025
-End Time	Thu Dec 18 17:32:27 UTC 2025
+Use AWS Credentials from KodeKloud lab (run `showcreds` command on aws-client host to retrieve them)
 Notes:
 
 Create the resources only in us-east-1 region.

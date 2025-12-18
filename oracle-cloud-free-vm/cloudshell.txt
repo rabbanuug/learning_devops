@@ -1,0 +1,13 @@
+oci iam availability-domain list
+oci iam redion list
+
+oci -i  # interactive mode
+
+-- can use docker 
+docker run hello-world
+
+-- 
+csruntimectl java list  
+
+-- echo $JAVA_HOME
+

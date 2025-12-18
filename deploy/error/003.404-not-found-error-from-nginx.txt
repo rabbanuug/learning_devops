@@ -1,0 +1,37 @@
+React is single page website. Nginx was finding seperate pages for each link, but all should be routed to index.html
+
+Solution:
+
+soft-tech@soft-tech:/etc/nginx/sites-available$ cat softtech 
+server {
+	listen 80;
+	listen [::]:80;
+
+	server_name soft-tech.imranslab.org;
+
+	root /var/www/softtech/dist/;
+	index index.html;
+
+	location / {
+		try_files $uri $uri/ =404;
+	}
+}
+soft-tech@soft-tech:/etc/nginx/sites-available$ sudo nano /etc/nginx/sites-available/softtech
+soft-tech@soft-tech:/etc/nginx/sites-available$ sudo nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+soft-tech@soft-tech:/etc/nginx/sites-available$ sudo systemctl reload nginx
+soft-tech@soft-tech:/etc/nginx/sites-available$ cat softtech 
+server {
+	listen 80;
+	listen [::]:80;
+
+	server_name soft-tech.imranslab.org;
+
+	root /var/www/softtech/dist/;
+	index index.html;
+
+	location / {
+		try_files $uri /index.html;
+	}
+}

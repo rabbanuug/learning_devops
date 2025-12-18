@@ -1,2 +1,2 @@
-192.168.1.176
-158.178.236.37
+192.168.1.176 apache_package=apache2 php_package=libapache2-mod-php
+158.178.236.37 apache_package=apache2 php_package=libapache2-mod-php

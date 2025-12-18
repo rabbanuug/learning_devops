@@ -1,0 +1,20 @@
+### Copy folder from local to remote machine.
+scp -i /home/sky/Documents/ssh-secret-keys/id_ed25519 \
+    -r ~/Desktop/repos/imranslab-docker-setup \
+    sites@192.168.2.123:/home/sites/
+
+scp -i /home/sky/Documents/ssh-secret-keys/id_ed25519 \
+    ~/00.sh \
+    sites@192.168.2.123:/home/sites/
+
+scp -o StrictHostKeyChecking=no \
+    -o UserKnownHostsFile=/dev/null \
+    -r ~/scripts/ \
+    root@192.168.2.44:/root/
+
+
+
+rsync -avz -e "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
+  --exclude '' \
+  --exclude 'venv/' \
+  ~/scripts/ root@192.168.2.44:/root/

@@ -1,0 +1,1 @@
+zstd -q -d -c /root/vm_backup/dump/vzdump-qemu-404-2025_08_26-13_57_20.vma.zst | vma extract -v -r /var/tmp/vzdumptmp1878133.fifo - /var/tmp/vzdumptmp1878133

@@ -1,0 +1,10 @@
+  # squid:
+  #   build: ./squid
+  #   container_name: squid-proxy
+  #   restart: unless-stopped
+  #   ports:
+  #     - "3128:3128"
+  #   volumes:
+  #     - ./data/squid:/var/spool/squid                 # ✅ persistent cache
+  #     - ./squid/conf/squid.conf:/etc/squid/squid.conf:ro
+  #     - ./squid/ssl_cert:/etc/squid/ssl_cert:ro

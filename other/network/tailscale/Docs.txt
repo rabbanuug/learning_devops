@@ -1,0 +1,12 @@
+Tailscale CLI Docs: https://tailscale.com/kb/1080/cli
+
+To not require root, use 'sudo tailscale set --operator=$USER' once.
+
+# Use a machine as a exit node
+sudo tailscale up --exit-node=<IP-of-exit-node>
+sudo tailscale up --exit-node=imranslab
+tailscale up --exit-node=imranslab --accept-routes --operator=sky
+
+# 
+sudo tailscale down
+sudo tailscale up --reset
