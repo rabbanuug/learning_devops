@@ -1,10 +1,11 @@
 To enable Stop Protection (also known as API stop protection) for your EC2 instance named nautilus-ec2, you must first retrieve its Instance ID and then modify the instance attribute.
 Stop protection prevents the instance from being stopped via the AWS Console, CLI, or API, which is a key safety measure for critical infrastructure.
+
 🚀 Step 1: Retrieve the Instance ID
 Run this command to find the InstanceId of the instance tagged with the name nautilus-ec2.
 
 INSTANCE_ID=$(aws ec2 describe-instances \
-    --filters "Name=tag:Name,Values=datacenter-ec2" \
+    --filters "Name=tag:Name,Values=nautilus-ec2" \
     --query "Reservations[0].Instances[0].InstanceId" \
     --output text \
     --region us-east-1)
