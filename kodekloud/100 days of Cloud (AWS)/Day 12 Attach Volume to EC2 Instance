@@ -1,0 +1,50 @@
+The Nautilus DevOps team has been creating a couple of services on AWS cloud. They have been breaking down the migration into smaller tasks, allowing for better control, risk mitigation, and optimization of resources throughout the migration process. Recently they came up with requirements mentioned below.
+
+An instance named nautilus-ec2 and a volume named nautilus-volume already exists in us-east-1 region. Attach the nautilus-volume volume to the nautilus-ec2 instance, make sure to set the device name to /dev/sdb while attaching the volume.
+
+
+
+Use below given AWS Credentials: (You can run the showcreds command on aws-client host to retrieve these credentials)
+
+Console URL	https://078070960304.signin.aws.amazon.com/console?region=us-east-1
+Username	kk_labs_user_673848
+Password	Lz3@B^@!@nl^
+Start Time	Thu Dec 18 16:32:27 UTC 2025
+End Time	Thu Dec 18 17:32:27 UTC 2025
+Notes:
+
+Create the resources only in us-east-1 region.
+
+
+Solution:
+
+# Get the Instance ID for nautilus-ec2
+INSTANCE_ID=$(aws ec2 describe-instances \
+    --filters "Name=tag:Name,Values=nautilus-ec2" \
+    --query "Reservations[0].Instances[0].InstanceId" \
+    --output text \
+    --region us-east-1)
+
+# Get the Volume ID for nautilus-volume
+VOLUME_ID=$(aws ec2 describe-volumes \
+    --filters "Name=tag:Name,Values=nautilus-volume" \
+    --query "Volumes[0].VolumeId" \
+    --output text \
+    --region us-east-1)
+
+echo "Instance ID: $INSTANCE_ID"
+echo "Volume ID: $VOLUME_ID"
+
+# Attach the Volume
+aws ec2 attach-volume \
+    --volume-id $VOLUME_ID \
+    --instance-id $INSTANCE_ID \
+    --device /dev/sdb \
+    --region us-east-1
+
+# Verify the Attachment
+aws ec2 describe-volumes \
+    --volume-ids $VOLUME_ID \
+    --query "Volumes[0].Attachments[0].{State:State,Instance:InstanceId,Device:Device}" \
+    --output table \
+    --region us-east-1
