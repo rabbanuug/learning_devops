@@ -1,23 +1,23 @@
-Server 	Name	IP	Hostname				User	Password	Purpose
-stapp01	172.16.238.10	stapp01.stratos.xfusioncorp.com		tony	Ir0nM@n		Nautilus App 1
-stapp02	172.16.238.11	stapp02.stratos.xfusioncorp.com		steve	Am3ric@		Nautilus App 2
-stapp03	172.16.238.12	stapp03.stratos.xfusioncorp.com		banner	BigGr33n	Nautilus App 3
-stlb01	172.16.238.14	stlb01.stratos.xfusioncorp.com		loki	Mischi3f	Nautilus HTTP LBR
-stdb01	172.16.239.10	stdb01.stratos.xfusioncorp.com		peter	Sp!dy		Nautilus DB Server
-ststor01 172.16.238.15	ststor01.stratos.xfusioncorp.com 	natasha Bl@kW		Nautilus Storage Server
-stbkp01	172.16.238.16	stbkp01.stratos.xfusioncorp.com		clint	H@wk3y3		Nautilus Backup Server
-stmail01 172.16.238.17	stmail01.stratos.xfusioncorp.com	groot	Gr00T123	Nautilus Mail Server
-jump_host	Dynamic	jump_host.stratos.xfusioncorp.com	thor	mjolnir123	Jump Server to Access Stork DC
-jenkins	172.16.238.19	jenkins.stratos.xfusioncorp.com		jenkins	j@rv!s		Jenkins Server for CI/CD
+Server name	IP	        Hostname				            User	Password	Purpose
+stapp01	    172.16.238.10	stapp01.stratos.xfusioncorp.com		tony	Ir0nM@n		Nautilus App 1
+stapp02	    172.16.238.11	stapp02.stratos.xfusioncorp.com		steve	Am3ric@		Nautilus App 2
+stapp03	    172.16.238.12	stapp03.stratos.xfusioncorp.com		banner	BigGr33n	Nautilus App 3
+stlb01	    172.16.238.14	stlb01.stratos.xfusioncorp.com		loki	Mischi3f	Nautilus HTTP LBR
+stdb01	    172.16.239.10	stdb01.stratos.xfusioncorp.com		peter	Sp!dy		Nautilus DB Server
+ststor01    172.16.238.15	ststor01.stratos.xfusioncorp.com 	natasha Bl@kW		Nautilus Storage Server
+stbkp01	    172.16.238.16	stbkp01.stratos.xfusioncorp.com		clint	H@wk3y3		Nautilus Backup Server
+stmail01    172.16.238.17	stmail01.stratos.xfusioncorp.com	groot	Gr00T123	Nautilus Mail Server
+jump_host	Dynamic	        jump_host.stratos.xfusioncorp.com	thor	mjolnir123	Jump Server to Access Stork DC
+jenkins	    172.16.238.19	jenkins.stratos.xfusioncorp.com		jenkins	j@rv!s		Jenkins Server for CI/CD
 
 # using sshpass
-sshpass -p 'Ir0nM@n'    ssh tony@stapp01     -o StrictHostKeyChecking=no
+sshpass -p 'Ir0nM@n'    ssh tony@stapp01     -o StrictHostKeyChecking=no # App server 1
 sshpass -p 'Am3ric@'    ssh steve@stapp02    -o StrictHostKeyChecking=no
 sshpass -p 'BigGr33n'   ssh banner@stapp03   -o StrictHostKeyChecking=no
-sshpass -p 'Mischi3f'   ssh loki@stlb01      -o StrictHostKeyChecking=no
-sshpass -p 'Sp!dy'      ssh peter@stdb01     -o StrictHostKeyChecking=no
-sshpass -p 'Bl@kW'      ssh natasha@ststor01 -o StrictHostKeyChecking=no
-sshpass -p 'H@wk3y3'    ssh clint@stbkp01    -o StrictHostKeyChecking=no
-sshpass -p 'Gr00T123'   ssh groot@stmail01   -o StrictHostKeyChecking=no
-sshpass -p 'mjolnir123' ssh thor@jump_host   -o StrictHostKeyChecking=no
-sshpass -p 'j@rv!s'     ssh jenkins@jenkins  -o StrictHostKeyChecking=no
+sshpass -p 'Mischi3f'   ssh loki@stlb01      -o StrictHostKeyChecking=no # 
+sshpass -p 'Sp!dy'      ssh peter@stdb01     -o StrictHostKeyChecking=no # DB server
+sshpass -p 'Bl@kW'      ssh natasha@ststor01 -o StrictHostKeyChecking=no # Storage server
+sshpass -p 'H@wk3y3'    ssh clint@stbkp01    -o StrictHostKeyChecking=no # Backup server
+sshpass -p 'Gr00T123'   ssh groot@stmail01   -o StrictHostKeyChecking=no # Mail Server
+sshpass -p 'mjolnir123' ssh thor@jump_host   -o StrictHostKeyChecking=no # 
+sshpass -p 'j@rv!s'     ssh jenkins@jenkins  -o StrictHostKeyChecking=no # Jenkins server
