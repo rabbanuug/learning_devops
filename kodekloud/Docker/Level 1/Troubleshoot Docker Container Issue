@@ -1,0 +1,51 @@
+An issue has arisen with a static website running in a container named nautilus on App Server 1. To resolve the issue, investigate the following details:
+
+Check if the container's volume /usr/local/apache2/htdocs is correctly mapped with the host's volume /var/www/html.
+
+Verify that the website is accessible on host port 8080 on App Server 1. Confirm that the command curl http://localhost:8080/ works on App Server 1.
+
+Solution:
+
+1. Verify volume mapping
+docker inspect -f '{{ json .Mounts }}' nautilus | python3 -m json.tool
+
+output;
+[
+    {
+        "Type": "bind",
+        "Source": "/var/www/html",
+        "Destination": "/usr/local/apache2/htdocs",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+    }
+]
+
+Analysis: volume mapping ok.
+
+Now, verify port mapping.
+docker inspect -f '{{ .NetworkSettings.Ports }}' nautilus
+
+Output:
+map[]
+
+Analysis: port not mapped.
+
+For port mapping, 
+    1. stop the container.
+    2. delete the container.
+    3. finally, create and start a new container with proper volume mount and port mapping.
+
+
+docker stop nautilus
+docker rm nautilus
+docker run -d \
+  --name nautilus \
+  -p 8080:80 \
+  -v /var/www/html:/usr/local/apache2/htdocs \
+  httpd:latest
+
+
+now, verify the fix
+docker ps
+curl -I http://localhost:8080/
