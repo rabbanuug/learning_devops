@@ -1,0 +1,11 @@
+services:
+  agent1:
+    image: jenkins/inbound-agent:latest
+    container_name: agent1
+    restart: unless-stopped
+    env_file:
+      - ./agent1/env
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./agent1:/home/jenkins/agent
+# ... add other agents similarly if needed
