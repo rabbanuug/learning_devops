@@ -1,0 +1,29 @@
+services:
+  ubuntu:
+    image: ubuntu
+    container_name: ubuntu
+    volumes:
+      - ./volumes/ubuntu:/data
+    stdin_open: true
+    tty: true
+    command: bash
+
+  debian:
+    image: debian
+    container_name: debian
+    volumes:
+      - ./volumes/debian:/data
+    stdin_open: true
+    tty: true
+    command: bash
+
+  centos:
+    image: centos:7
+    container_name: centos
+    volumes:
+      - ./volumes/centos:/data
+      - ./volumes/centos/yum.repos.d/CentOS-Base.repo:/etc/yum.repos.d/CentOS-Base.repo
+      - ./volumes/centos/etc/yum.conf:/etc/yum.conf
+    stdin_open: true
+    tty: true
+    command: bash

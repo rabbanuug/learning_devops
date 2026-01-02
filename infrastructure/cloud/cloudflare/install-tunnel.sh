@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Automated Cloudflare Tunnel Installation
+...

@@ -1,0 +1,3 @@
+# SMTP Alerts and Mailutils Setup
+(Content migrated from legacy linux/smtp/)
+...

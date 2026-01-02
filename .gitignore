@@ -1,6 +1,25 @@
-commands/upload-to-google-drive/service_account.json
-commands/upload-to-google-drive/script3/token.json
-commands/upload-to-google-drive/script3/credentials.json
-*venv
-*.env
-*.env
+# .gitignore for DevOps/Linux Learning Hub
+# Compiled from both repos
+
+# MacOS
+.DS_Store
+
+# Virtual Environments
+venv/
+.env
+*.key
+*.pub
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Docker
+volumes/
+jenkins_home/
+
+# Temporary files
+*.swp
+*.log
+/tmp/
