@@ -1,15 +1,23 @@
-# Learning DevOps & Linux
-Unified storage for DevOps and Linux learning materials.
+# Learning DevOps & Linux Hub
 
-## Modules
-- [Linux Basics](docs/linux/)
-- [Docker & Containers](labs/linux-lab/)
-- [Infrastructure as Code](scripts/install/terraform-install.sh)
-- [Monitoring](labs/grafana-prometheus/)
-- [CI/CD](labs/jenkins-cluster/)
+Professional hub for DevOps engineering and Linux administration. Follows industry-standard organizational principles.
 
-## Structure
-- `docs/`: Instructional markdown files and notes.
-- `scripts/`: Automation and installation scripts.
-- `labs/`: Practice environments and complex setups.
-- `config/`: Configuration files.
+## 📁 Repository Structure
+
+- [**docs/**](docs/): Centralized knowledge base.
+    - `linux/`: Fundamentals, distributions (Proxmox, CentOS, Ubuntu), and basics.
+    - `devops/`: Concepts, Docker guides, and learning roadmaps.
+- [**infrastructure/**](infrastructure/): IaC and cloud configurations.
+    - `cloud/`: Cloudflare, Oracle Cloud.
+    - `monitoring/`: Prometheus/Grafana stacks.
+    - `proxmox/`: Virtualization automation.
+- [**scripts/**](scripts/): Professional automation and maintenance.
+    - `system/`: User management, maintenance, and alerts.
+    - `install/`: Automated tool installers.
+    - `utils/`: Networking and development helpers.
+- [**labs/**](labs/): Controlled practice environments.
+    - `docker-labs/`: Focused learning containers.
+    - `jenkins/`: Master-agent cluster labs.
+
+## 🚀 Getting Started
+Check the [Engineer Learning Path](docs/devops/roadmaps/engineer-learning-path.md) to begin your journey.
