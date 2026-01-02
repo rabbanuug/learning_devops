@@ -1,0 +1,3 @@
+#!/bin/bash
+# Set Git Name and Email Globally
+...
