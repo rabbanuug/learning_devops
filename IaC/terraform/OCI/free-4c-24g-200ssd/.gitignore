@@ -1,0 +1,19 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Secrets
+*.tfvars
+*.tfvars.json
+
+# Generated Files
+connection_info.txt
+vm_inventory.txt
+
+# Crash logs
+crash.log
+panic.log
+
+# Mac specific
+.DS_Store

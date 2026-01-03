@@ -1,0 +1,18 @@
+# Terraform Associate (003) Tutorials
+https://developer.hashicorp.com/terraform/tutorials/certification-associate-tutorials-003
+
+# Use the Command Line Interface
+https://developer.hashicorp.com/terraform/tutorials/cli
+
+Get Started - AWS
+developer.hashicorp.com/terraform/tutorials/aws-get-started
+
+# Fundamentals
+
+# Use Cases
+
+# Production
+
+# Integrations
+
+# Resources
