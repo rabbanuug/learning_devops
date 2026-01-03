@@ -1,0 +1,27 @@
+One of the Nautilus project developers need access to run docker commands on App Server 3. This user is already created on the server. Accomplish this task as per details given below:
+
+User yousuf is not able to run docker commands on App Server 3 in Stratos DC, make the required changes so that this user can run docker commands without sudo.
+
+Solution:
+
+# docker group created or not. the group is created automatically during docker installation.
+| Action                        | Command                    |
+|-------------------------------|----------------------------|
+| List every group              | `getent group`             |
+| List group names only         | `compgen -g`               |
+| Check current user's groups   | `groups`                   |
+| Check specific user's groups  | `id username`              |
+| Find specific group details   | `getent group groupname`   |
+| Check file's group            | `ls -l filename`           |
+
+# If not created, create it.
+sudo groupadd docker
+
+# Add 'yousuf' to the Docker group
+sudo usermod -aG docker yousuf
+
+-a: Append the user to the supplemental group(s).
+-G: Specify the group name.
+
+# Apply the changes. 
+newgrp docker

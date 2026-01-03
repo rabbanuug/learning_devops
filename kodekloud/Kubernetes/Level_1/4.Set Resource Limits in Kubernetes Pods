@@ -1,0 +1,63 @@
+The Nautilus DevOps team has noticed performance issues in some Kubernetes-hosted applications due to resource constraints. To address this, they plan to set limits on resource utilization. Here are the details:
+
+Create a pod named httpd-pod with a container named httpd-container. Use the httpd image with the latest tag (specify as httpd:latest). Set the following resource limits:
+
+Requests: Memory: 15Mi, CPU: 100m
+
+Limits: Memory: 20Mi, CPU: 100m
+
+Note: The kubectl utility on jump_host is configured to operate with the Kubernetes cluster.
+
+
+solution:
+
+Using yaml
+
+kubectl run httpd-pod --image=httpd:latest --dry-run=client -o yaml > pod.yaml
+
+thor@jumphost ~$ cat pod.yaml 
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: httpd-pod
+  name: httpd-pod
+spec:
+  containers:
+  - image: httpd:latest
+    name: httpd-pod
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+# pod.yaml
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: httpd-pod
+spec:
+  containers:
+  - name: httpd-container
+    image: httpd:latest
+    resources:
+      requests:
+        memory: "15Mi"
+        cpu: "100m"
+      limits:
+        memory: "20Mi"
+        cpu: "100m"
+
+kubectl apply -f resource.yaml
+
+# delete
+kubectl delete pod/httpd-pod
+
+# verification.
+kubectl get pod httpd-pod -o jsonpath='{.spec.containers[0].resources}'
+
+or 
+
+kubectl describe pod httpd-pod

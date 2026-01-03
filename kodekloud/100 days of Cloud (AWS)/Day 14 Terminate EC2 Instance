@@ -1,0 +1,27 @@
+1) Delete the ec2 instance named datacenter-ec2 present in us-east-1 region.
+2) Before submitting your task, make sure instance is in terminated state.
+
+Solution:
+
+# Find the Instance ID for 'datacenter-ec2'
+INSTANCE_ID=$(aws ec2 describe-instances \
+    --filters "Name=tag:Name,Values=datacenter-ec2" "Name=instance-state-name,Values=running,stopped,pending,stopping" \
+    --query "Reservations[0].Instances[0].InstanceId" \
+    --output text \
+    --region us-east-1)
+
+echo "Instance ID to terminate: $INSTANCE_ID"
+
+# Terminate the instance
+aws ec2 terminate-instances \
+    --instance-ids $INSTANCE_ID \
+    --region us-east-1
+
+# Wait until the instance is fully terminated
+echo "Waiting for instance $INSTANCE_ID to reach 'terminated' state..."
+
+aws ec2 wait instance-terminated \
+    --instance-ids $INSTANCE_ID \
+    --region us-east-1
+
+echo "Instance successfully terminated."

@@ -1,0 +1,51 @@
+The Nautilus DevOps team is delving into Kubernetes for app management. One team member needs to create a deployment following these details:
+
+Create a deployment named httpd to deploy the application httpd using the image httpd:latest (ensure to specify the tag)
+
+Note: The kubectl utility on jump_host is set up to interact with the Kubernetes cluster.
+  
+Solution:
+
+# Using create command.
+~$ kubectl create deployment httpd --image=httpd:latest
+deployment.apps/httpd created
+~$ kubectl get pods
+NAME                     READY   STATUS    RESTARTS   AGE
+httpd-69545969bd-mn9l9   1/1     Running   0          11s
+~$ kubectl get deployment
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+httpd   1/1     1            1           21s
+
+# I want to scale to zero.
+kubectl scale deployment httpd --replicas=0
+
+# Delete the deployment.
+kubectl delete deployment httpd
+
+# using yaml manifest
+
+### deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: httpd
+  labels:
+    app: httpd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: httpd
+  template:
+    metadata:
+      labels:
+        app: httpd
+    spec:
+      containers:
+      - name: httpd
+        image: httpd:latest
+        ports:
+        - containerPort: 80
+
+#
+kubectl apply -f deployment.yaml

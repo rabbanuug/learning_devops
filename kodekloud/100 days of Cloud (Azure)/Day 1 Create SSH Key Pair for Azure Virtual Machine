@@ -1,0 +1,28 @@
+For this task, create an SSH key pair with the following requirements:
+
+The name of the SSH key pair should be nautilus-kp.
+The key pair type must be rsa.
+
+
+solution:
+
+RESOURCE_GROUP=$(az group list --query "[0].name" -o tsv)
+
+echo "Detected Resource Group: $RESOURCE_GROUP"
+
+# Create SSH Key Pair
+name=xfusion-kp
+az sshkey create \
+    --name "${name}" \
+    --resource-group "$RESOURCE_GROUP"
+# you can show output in table format using option: -o table
+
+# Delete SSH key pair
+az sshkey delete \
+    --name "${name}" \
+    --resource-group "$RESOURCE_GROUP" --yes
+# also -y support
+
+# check list of ssh key pairs
+
+az sshkey list

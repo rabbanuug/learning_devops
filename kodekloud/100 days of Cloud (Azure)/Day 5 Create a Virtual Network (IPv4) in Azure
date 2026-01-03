@@ -1,0 +1,16 @@
+Create a Virtual Network (VNet) named datacenter-vnet in the East US region with 192.168.0.0/24 IPv4 CIDR.
+# Get your resource group name automatically
+RESOURCE_GROUP=$(az group list --query "[0].name" -o tsv)
+
+az network vnet create \
+  --name "datacenter-vnet" \
+  --resource-group "$RESOURCE_GROUP" \
+  --location "eastus" \
+  --address-prefix "192.168.0.0/24" \
+  --subnet-name "internal-subnet" \
+  --subnet-prefix "192.168.0.0/26"
+
+  # check
+  az network vnet show -g "$RESOURCE_GROUP" -n "datacenter-vnet" --query "addressSpace.addressPrefixes"
+
+  

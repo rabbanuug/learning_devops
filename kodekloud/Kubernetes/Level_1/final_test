@@ -1,0 +1,469 @@
+1. The Nautilus DevOps team is actively engaged in practicing pods and services deployment on the Kubernetes platform, preparing for the migration of numerous applications to this environment. Recently, a team member has been assigned the task of creating a pod with specific requirements:
+
+a. Create a pod named pod-nginx-t1q1 utilizing the nginx image, ensuring the use of the latest tag, denoted as nginx:latest (remember to mention tag name while defining the image).
+
+b. Set the app label to nginx_app_t1q1, and name the container as nginx-container-t1q1.
+
+This task aims to establish a new pod adhering to defined image specifications and container naming conventions.
+
+Note: The kubectl utility on jump_host has been configured to work with the kubernetes cluster.
+
+Pod name is 'pod-nginx-t1q1'
+Label 'app' is 'nginx_app_t1q1'
+Container name is 'nginx-container-t1q1'
+Image used is 'nginx:latest'
+Pos is in 'Running' state
+
+
+### Solution ###
+
+# create pod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-nginx-t1q1
+  labels:
+    app: nginx_app_t1q1
+spec:
+  containers:
+  - name: nginx-container-t1q1
+    image: nginx:latest
+    ports:
+    - containerPort: 80
+
+# Apply manifest to the cluster.
+kubectl apply -f pod-nginx.yaml
+
+# Verify. (running state, tag)
+# Check status
+kubectl get pod pod-nginx-t1q1
+
+# Verify labels
+kubectl get pod pod-nginx-t1q1 --show-labels
+
+
+2. We've successfully deployed a pod named httpd-app-t1q3. We require some data to be copied from the jump_host to this specific Pod. Further details are outlined below:
+
+Copy file /home/thor/welcome.txt to pod httpd-app-t1q3 Pod under location /opt.
+
+Note: The kubectl utility on jump_host has been configured to work with the kubernetes cluster.
+
+Pod 'https-app-t1q3' exists
+Pod is in 'Running' state
+File 'welcome.txt' copied to pod 'httpd-app-t1q3'
+
+# execute the copy command
+kubectl cp /home/thor/welcome.txt httpd-app-t1q3:/opt/welcome.txt
+
+# verify
+kubectl exec httpd-app-t1q3 -- ls -l /opt/welcome.txt
+kubectl exec httpd-app-t1q3 -- cat /opt/welcome.txt
+
+
+# If you want to delete.
+kubectl exec httpd-app-t1q3 -- rm /opt/welcome.txt
+
+# If the pod had multiple container.
+kubectl cp /home/thor/welcome.txt httpd-app-t1q3:/opt/welcome.txt -c <container-name>
+
+3. One of the deployments on Kubernetes cluster needs some changes. As per details shared by the DevOps team they were facing some issues where the new changes were not getting deployed properly sometimes so they figured out that it was not pulling the latest image each time, to avoid such issues they proposed below changes:
+
+The deployment name is green-app-t2q6 , change imagePullPolicy to Always so that it always try to pull the latest image.
+
+Deployment 'green-app-t2q6' exists
+Pods are running
+Deployment 'green-app-t2q6' imagePullPolicy has been changed to 'Always'
+
+# solution:
+
+# update the deployment.
+# the most efficient way to change this field without manual YAML editing is using kubectl patch
+
+kubectl patch deployment green-app-t2q6 --type='strategic' -p '{
+  "spec": {
+    "template": {
+      "spec": {
+        "containers": [
+          {
+            "name": "app-container",
+            "imagePullPolicy": "Always"
+          }
+        ]
+      }
+    }
+  }
+}'
+
+
+# verify the change.
+kubectl get deployment green-app-t2q6 -o yaml | grep imagePullPolicy
+
+# monitor the rollout
+kubectl rollout status deployment/green-app-t2q6
+
+4. Recently, during an audit, it was identified that there are some deployments on Kubernetes cluster which are no longer needed. Therefore, the team wants to delete some obslete deployments. Find below more details about the same.
+
+There is a deployment named web-app-t2q4, delete the same.
+
+Deployment 'web-app-t2q4' has been deleted
+
+Solution:
+
+# Deleting a Deployment is a cascading operation—it doesn't just remove the deployment object itself, but also the ReplicaSets and the Pods it manages.
+
+kubectl delete deployment web-app-t2q4
+
+# verify the deletion.
+kubectl get deployment web-app-t2q4
+kubectl get pods -l app=web-app-t2q4
+
+
+5. Recently, the Nautilus DevOps team identified performance issues affecting certain applications on the Kubernetes cluster. Analysis revealed resource constraints, with some applications exhausting memory and CPU, while others were overconsuming resources beyond their requirements. To address this, the team plans to implement resource limits. Here are the details:
+
+Create a pod named httpd-pod-t3q6 and a container under it named as httpd-container-t3q6, use httpd image with latest tag only (remember to mention the tag i.e httpd:latest), further set the following limits:
+
+Requests:
+
+Memory: 15Mi
+CPU: 100m
+Limits:
+
+Memory: 20Mi
+CPU: 100m
+
+Pod name is 'httpd-pod-t3q6'
+Container name is 'httpd-container-t3q6'
+Image used is 'httpd:latest'
+Memory request is '15Mi'
+CPU request is '100m'
+Memory limit is '20Mi'
+CPU limit is '100m'
+Pod 'httpd-pod-t3q6' is running
+
+Solution:
+
+# 
+vi pod.yaml
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: httpd-pod-t3q6
+  labels:
+    app: httpd-app
+spec:
+  containers:
+  - name: httpd-container-t3q6
+    image: httpd:latest
+    resources:
+      requests:
+        memory: "15Mi"
+        cpu: "100m"
+      limits:
+        memory: "20Mi"
+        cpu: "100m"
+
+~$ k apply -f pod.yaml 
+pod/httpd-pod-t3q6 created
+
+# verify
+
+~$ kubectl get pod httpd-pod-t3q6
+NAME             READY   STATUS    RESTARTS   AGE
+httpd-pod-t3q6   1/1     Running   0          15s
+
+# Confirm resource settings:
+
+~$ kubectl describe pod httpd-pod-t3q6 | grep -A 5 "Limits:"
+    Limits:
+      cpu:     100m
+      memory:  20Mi
+    Requests:
+      cpu:        100m
+      memory:     15Mi
+
+
+6. The Nautilus DevOps team is in the process of developing scripts to be executed on various schedules. Currently, they are provisioning cron jobs within the Kubernetes cluster with placeholder commands (to be substituted with actual scripts). Below are the specifications for creating a cronjob:
+
+a. Create a cronjob named xfusion-t3q1.
+b. Set Its schedule to something like */4 * * * *, you set any schedule for now.
+c. Container name should be cron-xfusion-t3q1.
+d. Use nginx image with latest tag only and remember to mention the tag i.e nginx:latest.
+e. Run a dummy command echo Welcome to xfusioncorp!.
+f. Ensure restart policy is OnFailure.
+
+Cronjob 'xfusion-t3q1' exists
+Image used is 'nginx:latest'
+Container name is 'cron-xfusion-t3q1'
+Restart policy is set as 'OnFailure'
+
+
+Solution:
+
+# create the CronJob manifest
+vi cronjob.yaml
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: xfusion-t3q1
+spec:
+  schedule: "*/4 * * * *" # Runs every 4 minutes
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: cron-xfusion-t3q1
+            image: nginx:latest
+            command: ["/bin/sh", "-c", "echo Welcome to xfusioncorp!"]
+          restartPolicy: OnFailure
+
+~$ k apply -f cronjob.yaml 
+cronjob.batch/xfusion-t3q1 created
+
+# Verify the CronJob exists
+~$ kubectl get cronjobs
+NAME           SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+xfusion-t3q1   */4 * * * *   False     0        <none>          14s
+
+# Check for triggered Jobs: Wait for the next 4-minute interval.
+~$ kubectl get jobs
+No resources found in default namespace.
+
+##### The "Concurrency" Break #####
+The Scenario: What happens if the command takes 10 minutes to run, but the schedule triggers every 4 minutes?
+
+The Experiment: Set the command to sleep 600.
+
+The Observation: By default, Kubernetes allows jobs to overlap (Allow). You will eventually see multiple pods running at the same time.
+
+The Fix: You can break this behavior by setting concurrencyPolicy: Forbid. This prevents a new job from starting if the previous one hasn't finished.
+
+
+7. Despite diligent efforts, the DevOps team encountered difficulties deploying the orange-app-deployment-t4q6 on the Kubernetes cluster. Regrettably, this app is currently inaccessible. Your prompt attention to resolving this issue is crucial.
+
+The orange-app-deployment-t4q6 is currently facing accessibility issues on the Kubernetes cluster. Your immediate objective is to investigate and rectify this issue to restore the app's functionality and accessibility.
+
+Please prioritize diagnosing the root cause of the deployment issue and apply necessary fixes to ensure the successful deployment and accessibility of the orange-app-deployment-t4q6.
+
+Deployment 'orange-app-deployment-t4q6' exists
+Service 'orange-app-service-t4q6' exists
+Pods are in 'Running' state
+Orange app is up and accessible
+
+Solution:
+
+~$ kubectl get pods --show-labels | grep orange-app
+orange-app-deployment-t4q6-5488bd6fbf-zwnz6   1/1     Running     0          5m36s   app=orange-app-t4q6,pod-template-hash=5488bd6fbf
+~$ kubectl get svc orange-app-service-t4q6 -o jsonpath='{.spec.selector}'
+{"app":"orage-app-t4q6"}~$ kubectl get deployment orange-app-deployment-t4q6 -o jsonpath='{.spec.template.spec.containers[0].ports[0].containerPort}'   kubectl get deployment orange-app-deployment-t4q6 -o jsonpath='{.spec.template.spec.containers[0].ports[0].containerPort}'
+~$ kubectl get deployment orange-app-deployment-t4q6 -o jsonpath='{.spec.template.spec.containers[0].ports[0].containerPort}'
+~$ kubectl get svc orange-app-service-t4q6 -o jsonpath='{.spec.ports[0].targetPort}'
+80
+
+### Analysis ###
+
+Look closely at your kubectl get svc output:
+Pod Label: app=orange-app-t4q6
+Service Selector: {"app":"orage-app-t4q6"} (Notice the missing 'n' in "orage").
+
+# fix: patch the service.
+kubectl patch svc orange-app-service-t4q6 -p '{"spec":{"selector":{"app":"orange-app-t4q6"}}}'
+
+# verify
+kubectl get endpoints orange-app-service-t4q6
+
+If you see an IP address under ENDPOINTS, the app is now accessible!
+
+### A. The "Silent Failure" ###
+The Concept: When a Service selector is wrong, Kubernetes doesn't consider it an "error." It just thinks there are currently zero pods available for that service.
+
+The Break: This is exactly what you found. The Pods are Running, the Service is Active, but they aren't "talking."
+
+The Learning: Always check kubectl get endpoints. If it's empty, your selector is the culprit.
+
+### B. The "Port Mismatch" (Your Next Potential Break) ###
+The Move: Look at your previous output. Your Service targetPort is 80.
+
+The Experiment: Run kubectl describe pod orange-app-deployment-t4q6 to see what port the container is actually listening on.
+
+The Result: If the container is listening on 8080 but your Service is still sending traffic to 80 (even after fixing the typo), the app will still fail. You would then need to patch the targetPort too.
+
+8. The Nautilus DevOps team successfully deployed a Redis application on the Kubernetes cluster last week. However, this morning, modifications were being made to the existing setup by one of our team members. Unfortunately, errors occurred during these changes, causing the application to go offline.
+
+The deployment named redis-deployment-t4q2 is currently experiencing issues, resulting in the pods being unavailable. Your task is to troubleshoot this issue and restore the deployment to ensure the pods are in a running state again.
+
+Please proceed with diagnosing the problem and implementing the necessary fixes to bring the redis-deployment-t4q2 back to a functional state.
+
+'redis-deployment-t4q2' deployment exists
+Pods are in running state
+Redis is responding fine
+
+
+Solution:
+the pods are currently unavailable, we need to look at the Events and Pod Status to see if this is a configuration error (like a bad image or command) or a resource issue.
+
+# check the status of the pods.
+
+~$ kubectl get pods -l app=redis-app-t4q2
+kubectl describe deployment redis-deployment-t4q2
+
+No resources found in default namespace.
+
+Name:                   redis-deployment-t4q2
+Namespace:              default
+CreationTimestamp:      Mon, 22 Dec 2025 07:06:21 +0000
+Labels:                 app=redis
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=redis
+Replicas:               1 desired | 1 updated | 1 total | 0 available | 1 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=redis
+  Containers:
+   redis-container:
+    Image:      redis:alpin
+    Port:       6379/TCP
+    Host Port:  0/TCP
+    Requests:
+      cpu:        300m
+    Environment:  <none>
+    Mounts:
+      /redis-master from config (rw)
+      /redis-master-data from data (rw)
+  Volumes:
+   data:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+   config:
+    Type:          ConfigMap (a volume populated by a ConfigMap)
+    Name:          redis-cofig-t4q2
+    Optional:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      False   MinimumReplicasUnavailable
+  Progressing    True    ReplicaSetUpdated
+OldReplicaSets:  <none>
+NewReplicaSet:   redis-deployment-t4q2-74f4d9b798 (1/1 replicas created)
+Events:
+  Type    Reason             Age    From                   Message
+  ----    ------             ----   ----                   -------
+  Normal  ScalingReplicaSet  4m21s  deployment-controller  Scaled up replica set redis-deployment-t4q2-74f4d9b798 to 1
+
+# Analysis.
+Found 2 type. 
+- one in image name:        alpin              # alpine
+- another one in configmap: redis-cofig-t4q2   # redis-config-t4q2
+
+# image name fix
+kubectl set image deployment/redis-deployment-t4q2 redis-container=redis:alpine
+
+# configmap typo fix
+Run: kubectl edit deployment redis-deployment-t4q2
+Scroll down to the volumes: section.
+Change redis-cofig-t4q2 to redis-config-t4q2.
+Save and exit.
+
+or 
+
+# Fix the Image Typo
+kubectl set image deployment/redis-deployment-t4q2 redis-container=redis:alpine
+
+# Fix the ConfigMap Name Typo (using patch)
+kubectl patch deployment redis-deployment-t4q2 --type='strategic' -p '{"spec":{"template":{"spec":{"volumes":[{"name":"config","configMap":{"name":"redis-config-t4q2"}}]}}}}'
+
+# verification
+~$ kubectl get pods -l app=redis -w
+NAME                                     READY   STATUS    RESTARTS   AGE
+redis-deployment-t4q2-856885fd7f-mm9zk   1/1     Running   0          31s
+
+
+### Scenario  ###
+
+A. The "Chain Reaction" Break
+The Move: Try fixing the Image first, but leave the ConfigMap broken.
+
+The Result: Run kubectl get pods. You will see the status change from ImagePullBackOff to CreateContainerConfigError.
+
+The Learning: This is a "multi-layer" failure. In DevOps, you often have to peel back several layers of errors before the pod finally turns green.
+
+B. Deleting the "Stuck" ReplicaSet
+The Move: When you fix the deployment, Kubernetes creates a new ReplicaSet.
+
+The Experiment: Find the old, broken ReplicaSet using kubectl get rs.
+
+The Learning: You'll notice the old one stays at DESIRED 0 while the new one moves to DESIRED 1. Kubernetes keeps the old one around so you can perform a rollout undo if the new fix fails.
+
+
+9. The Nautilus DevOps team recently deployed an application on Kubernetes for testing purposes, the deployment name is httpd-deployment-t5q1. Initially, it was intended to test specific features. However, there's a current need to expose this application to test the frontend.
+
+To achieve this, a service needs to be created. The service should be named httpd-service-t5q1 with a nodePort set to 30004.
+
+Service for 'httpd-deployment-t5q1' is named as 'httpd-service-t5q1'
+Service type is 'NodePort'
+Service 'httpd-service-t5q1' nodePort is '30004'
+Website is up and accessible
+
+Solution:
+
+~# Get labelsls
+kubectl get deployment httpd-deployment-t5q1 --show-labels
+
+# Get container port
+kubectl get deployment httpd-deployment-t5q1 -o jsonpath='{.spec.template.spec.containers[0].ports[0].containerPort}'
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE     LABELS
+httpd-deployment-t5q1   1/1     1            1           9m52s   <none>
+80~kubectl get pods -l app=httpd-deployment-t5q1 --show-labelsls
+No resources found in default namespace.
+
+# OR just check the deployment template:
+kubectl get deployment httpd-deployment-t5q1 -o jsonpath='{.spec.template.metadata.labels}'
+{"app":"app-t5q1"}
+
+~$ vi service.yaml
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: httpd-service-t5q1
+spec:
+  type: NodePort
+  selector:
+    app: app-t5q1
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30004
+
+~$ k apply -f service.yaml 
+service/httpd-service-t5q1 created
+
+~$ kubectl get endpoints httpd-service-t5q1
+NAME                 ENDPOINTS        AGE
+httpd-service-t5q1   10.244.0.22:80   34s
+
+10. One of the services named service-t5q6 needs some updates, as during deployment some required labels were missing from this service. Make changes to this service as per details mentioned below:
+
+Update service-t5q6 service to add a label component: front-end-t5q6.
+
+Required label was added to the service 'service-t5q6'
+
+Solution:
+
+# 1. Update the Service Label
+kubectl label service service-t5q6 component=front-end-t5q6
+
+# 2. Verification
+kubectl get svc service-t5q6 --show-labels
+
+or
+
+kubectl get svc -l component=front-end-t5q6

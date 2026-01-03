@@ -1,0 +1,26 @@
+An existing VM named devops-vm and a network interface named devops-nic already exist in the West US region.
+
+Attach the network interface devops-nic to the VM devops-vm.
+Ensure the NIC's status is attached before submitting the task.
+Make sure that the virtual machine initialization has been completed before submitting this task.
+
+Solution:
+
+# Fetch resource group automatically
+RESOURCE_GROUP=$(az group list --query "[0].name" -o tsv)
+
+echo "Ensuring VM initialization is complete..."
+az vm wait --resource-group "$RESOURCE_GROUP" --name "devops-vm" --updated
+
+
+echo "Deallocating VM to allow NIC attachment..."
+az vm deallocate --resource-group "$RESOURCE_GROUP" --name "devops-vm"
+
+echo "Attaching devops-nic to devops-vm..."
+az vm nic add \
+  --resource-group "$RESOURCE_GROUP" \
+  --vm-name "devops-vm" \
+  --nics "devops-nic"
+
+echo "Restarting VM..." # Not mandatody in this task.
+az vm start --resource-group "$RESOURCE_GROUP" --name "devops-vm"

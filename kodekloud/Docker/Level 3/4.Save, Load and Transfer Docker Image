@@ -1,0 +1,19 @@
+a. On App Server 1 save the image games:datacenter in an archive.
+
+b. Transfer the image archive to App Server 3.
+
+c. Load that image archive on App Server 3 with same name and tag which was used on App Server 1.
+
+Note: Docker is already installed on both servers; however, if its service is down please make sure to start it.
+
+Solution:
+
+# Save the image into compressed tarball. Using a .tar file preserves the image layers, tags, and history.
+docker save -o games_datacenter.tar games:datacenter
+
+# Transfer the Archive (App Server 1 to 3)
+scp games_datacenter.tar user@stapp03:/tmp/
+
+# Load the Image (App Server 3)
+docker load -i /tmp/games_datacenter.tar
+

@@ -1,0 +1,13 @@
+a. Pull nginx:alpine-perl docker image on Application Server 1.
+
+b. Create a container named games using the image you pulled.
+
+c. Map host port 8085 to container port 80. Please keep the container in running state.
+
+Solution:
+
+# pull, create, port map, name the container and finally run at once.
+docker run -d --name games -p 8085:80 nginx:alpine-perl
+
+# check 
+docke ps

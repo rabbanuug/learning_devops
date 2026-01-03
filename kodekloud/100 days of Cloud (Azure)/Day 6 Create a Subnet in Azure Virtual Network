@@ -1,0 +1,17 @@
+For this task, create a Virtual Network (VNet) named datacenter-vnet and one subnet named datacenter-subnet within the VNet in the East US region. Make sure the IPv4 address range is 10.0.0.0/16.
+
+Solution:
+RESOURCE_GROUP=$(az group list --query "[0].name" -o tsv)
+
+# 2. Create the VNet and Subnet in one command
+az network vnet create \
+  --name "datacenter-vnet" \
+  --resource-group "$RESOURCE_GROUP" \
+  --location "eastus" \
+  --address-prefixes "10.0.0.0/16" \
+  --subnet-name "datacenter-subnet" \
+  --subnet-prefix "10.0.0.0/24"
+
+
+# check 
+az network vnet show -g "$RESOURCE_GROUP" -n "datacenter-vnet" --output table

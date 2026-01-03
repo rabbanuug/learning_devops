@@ -1,0 +1,32 @@
+create a docker file /opt/docker/Dockerfile (please keep D capital of Dockerfile) on App server 2 in Stratos DC and configure to build an image with the following requirements:
+
+a. Use ubuntu:24.04 as the base image.
+b. Install apache2 and configure it to work on 8087 port. (do not update any other Apache configuration settings like document root etc).
+
+Solution:
+
+# Ensure the directory exists
+sudo mkdir -p /opt/docker
+
+cd /opt/docker/
+sudo vi Dockerfile
+
+## Dockerfile
+FROM ubuntu:24.04
+
+# Avoid prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install apache2
+RUN apt-get update && apt-get install -y apache2 && apt-get clean
+
+# Configure Apache to listen on port 8087
+# Updating ports.conf and the default virtual host file
+RUN sed -i 's/Listen 80/Listen 8087/' /etc/apache2/ports.conf && \
+    sed -i 's/<VirtualHost \*:80>/<VirtualHost *:8087>/' /etc/apache2/sites-available/000-default.conf
+
+# Expose the custom port
+EXPOSE 8087
+
+# Start Apache in the foreground
+CMD ["apache2ctl", "-D", "FOREGROUND"]

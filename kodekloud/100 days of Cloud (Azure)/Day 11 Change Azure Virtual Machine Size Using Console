@@ -1,0 +1,31 @@
+1) Change the VM size from Standard_B1s to Standard_B2s for the virtual machine named datacenter-vm.
+
+2) Ensure the VM is in the running state after the size change is complete.
+
+
+Solution:
+
+RG_NAME=$(az group list --query "[0].name" -o tsv)
+
+# 2. Deallocate the VM (Ensures the new size is available)
+echo "Deallocating datacenter-vm..."
+az vm deallocate --resource-group "$RG_NAME" --name "datacenter-vm"
+
+# 3. Change the VM Size
+echo "Changing size to Standard_B2s..."
+az vm resize \
+  --resource-group "$RG_NAME" \
+  --name "datacenter-vm" \
+  --size "Standard_B2s"
+
+# 4. Start the VM (Ensure it is in the 'running' state)
+echo "Starting datacenter-vm..."
+az vm start --resource-group "$RG_NAME" --name "datacenter-vm"
+
+
+# verification
+az vm show \
+  --resource-group "$RG_NAME" \
+  --name "datacenter-vm" \
+  --query "{Name:name, Size:hardwareProfile.vmSize, Status:powerState}" \
+  -d -o table

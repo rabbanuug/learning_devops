@@ -1,0 +1,29 @@
+a. Install apache2 in kkloud container using apt that is running on App Server 3 in Stratos Datacenter.
+
+b. Configure Apache to listen on port 5002 instead of default http port. Do not bind it to listen on specific IP or hostname only, i.e it should listen on localhost, 127.0.0.1, container ip, etc.
+
+c. Make sure Apache service is up and running inside the container. Keep the container in running state at the end.
+
+Solution:
+# Update the package list
+docker exec -it kkloud apt update
+
+# Install Apache2
+docker exec -it kkloud apt install apache2 -y
+
+# Configure Apache to listen on port 5002
+docker exec -it kkloud sed -i 's/Listen 80/Listen 5002/' /etc/apache2/ports.conf
+
+# Update Default VirtualHost:
+docker exec -it kkloud sed -i 's/:80/:5002/' /etc/apache2/sites-enabled/000-default.conf
+
+#
+
+# Check the service status
+docker exec -it kkloud service apache2 status
+
+# If not running, then start it.
+docker exec -it kkloud service apache2 start
+
+# check is it listening on port 5002
+docker exec -it kkloud curl http://localhost:5002

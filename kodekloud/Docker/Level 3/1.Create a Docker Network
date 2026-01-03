@@ -1,0 +1,26 @@
+a. Create a docker network named as beta on App Server 3 in Stratos DC.
+
+b. Configure it to use macvlan drivers.
+
+c. Set it to use subnet 172.28.0.0/24 and iprange 172.28.0.0/24.
+
+Solution:
+
+# check network interface first.
+ip a | grep eth
+ip a | enp
+
+# 
+docker network create -d macvlan \
+  --subnet=172.28.0.0/24 \
+  --ip-range=172.28.0.0/24 \
+  -o parent=eth0 \
+  beta
+
+-d macvlan: Specifies the use of the macvlan driver.
+
+--subnet=172.28.0.0/24: Defines the network segment.
+
+--ip-range=172.28.0.0/24: Restricts the range of IPs that Docker will automatically assign to containers on this network.
+
+-o parent=eth0: Binds the virtual network to the physical network interface of the host.

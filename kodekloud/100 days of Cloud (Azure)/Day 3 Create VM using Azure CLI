@@ -1,0 +1,28 @@
+1) Create a new Azure Virtual Machine named nautilus-vm using the Azure CLI.
+2) Use the Ubuntu2204 image and set the VM size to Standard_B2s.
+3) Make sure the admin username is set to azureuser and SSH keys are generated for secure access.
+4) Use Standard_LRS storage account, disk size must be 30GB and ensure the VM nautilus-vm is in the running state after creation.
+
+Solution:
+
+RESOURCE_GROUP=$(az group list --query "[0].name" -o tsv)
+
+#ssh was not right there. So, created.
+name=nautilus
+az sshkey create \
+    --name "${name}-kp" \
+    --resource-group "$RESOURCE_GROUP"
+
+# create the vm
+az vm create \
+  --resource-group "$RESOURCE_GROUP" \
+  --name "${name}-vm" \
+  --location "westus" \
+  --image "Ubuntu2204" \
+  --size "Standard_B2s" \
+  --storage-sku "Standard_LRS" \
+  --os-disk-size-gb 30 \
+  --ssh-key-name "${name}-kp" \
+  --admin-username "azureuser" \
+  --public-ip-sku Standard \
+  --nsg-rule SSH
