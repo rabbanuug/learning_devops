@@ -1,0 +1,19 @@
+Create a Virtual Network (VNet) named xfusion-vnet in the East US region with any IPv4 CIDR block.
+
+solution:
+
+# Fetch your existing resource group name
+RESOURCE_GROUP=$(az group list --query "[0].name" -o tsv)
+
+az network vnet create \
+  --name "xfusion-vnet" \
+  --resource-group "$RESOURCE_GROUP" \
+  --location "eastus" \
+  --address-prefix "10.0.0.0/16" \
+  --subnet-name "default" \
+  --subnet-prefix "10.0.1.0/24"
+
+
+Address Prefix (10.0.0.0/16): This is a standard IPv4 CIDR block. It provides 65,536 private IP addresses.
+
+Subnet Prefix (10.0.1.0/24): A VNet is just a container; you need at least one Subnet to actually place resources (like VMs or Databases) inside it.

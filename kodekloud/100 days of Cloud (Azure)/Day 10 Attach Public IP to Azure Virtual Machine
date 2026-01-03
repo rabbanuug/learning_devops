@@ -1,0 +1,33 @@
+An existing VM named devops-vm-pip and a public IP address named devops-pip already exist.
+
+Attach the public IP devops-pip to the network interface of the VM devops-vm-pip.
+Make sure the VM is properly assigned the public IP.
+
+Solution
+
+# Get the Resource Group
+RG_NAME=$(az group list --query "[0].name" -o tsv)
+
+# 2. Get the NIC and IP Config Name
+NIC_ID=$(az vm show -g "$RG_NAME" -n "devops-vm-pip" --query "networkProfile.networkInterfaces[0].id" -o tsv)
+NIC_NAME=$(basename "$NIC_ID")
+IP_CONFIG_NAME=$(az network nic ip-config list -g "$RG_NAME" --nic-name "$NIC_NAME" --query "[0].name" -o tsv)
+
+echo "Attaching devops-pip to NIC: $NIC_NAME (Config: $IP_CONFIG_NAME)"
+
+# 3. Perform the attachment
+az network nic ip-config update \
+	--resource-group "$RG_NAME" \
+	--nic-name "$NIC_NAME" \
+	--name "$IP_CONFIG_NAME" \
+	--public-ip-address "devops-pip"
+
+# detach the public IP from the VM
+az network nic ip-config update \
+    --resource-group "$RG_NAME" \
+    --nic-name "$NIC_NAME" \
+    --name "$IP_CONFIG_NAME" \
+    --public-ip-address ""
+
+# check puplic ip attachment.
+az vm list-ip-addresses --resource-group "$RG_NAME" --name "devops-vm-pip" --output table

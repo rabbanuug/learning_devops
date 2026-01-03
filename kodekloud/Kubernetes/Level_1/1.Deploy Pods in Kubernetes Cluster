@@ -1,0 +1,30 @@
+The Nautilus DevOps team is diving into Kubernetes for application management. One team member has a task to create a pod according to the details below:
+
+Create a pod named pod-nginx using the nginx image with the latest tag. Ensure to specify the tag as nginx:latest.
+
+Set the app label to nginx_app, and name the container as nginx-container.
+
+Note: The kubectl utility on jump_host is configured to operate with the Kubernetes cluster.
+
+# way 1. Using command line. (Quickest way)
+kubectl run pod-httpd --image=httpd:latest --labels="app=httpd_app"
+
+# using YAML Manifest. (Best practice)
+## pod-httpd.yaml ## 
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-nginx
+  labels:
+    app: nginx_app
+spec:
+  containers:
+  - name: nginx-container
+    image: nginx:latest
+
+# apply the configuration
+
+# kubectl apply -f pod-httpd.yaml
+kubectl create -f pod-httpd.yaml
+

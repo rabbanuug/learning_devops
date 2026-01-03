@@ -1,0 +1,56 @@
+A python app needed to be Dockerized, and then it needs to be deployed on App Server 2. We have already copied a requirements.txt file (having the app dependencies) under /python_app/src/ directory on App Server 2. Further complete this task as per details mentioned below:
+
+Create a Dockerfile under /python_app directory:
+
+Use any python image as the base image.
+Install the dependencies using requirements.txt file.
+Expose the port 3002.
+Run the server.py script using CMD.
+
+Build an image named nautilus/python-app using this Dockerfile.
+
+Once image is built, create a container named pythonapp_nautilus:
+
+Map port 3002 of the container to the host port 8094.
+
+Once deployed, you can test the app using curl command on App Server 2.
+
+curl http://localhost:8094/
+
+
+Solution:
+
+[steve@stapp02 ~]$ cd /python_app/
+[steve@stapp02 python_app]$ ls
+src
+[steve@stapp02 python_app]$ ls src/
+requirements.txt  server.py
+
+#/python_app/src/requirements.txt
+
+### Dockerfile ###
+FROM python:alpine 
+
+WORKDIR /app
+
+COPY ./src/requirements.txt ./
+RUN pip install -r requirements.txt 
+
+COPY ./src/server.py ./
+EXPOSE 3002
+
+CMD ["python", "server.py"]
+
+# build the image.
+docker build -t nautilus/python-app .
+
+# create and start the container with port mapping.
+$ docker run -d --name pythonapp_nautilus -p 8094:3002 nautilus/python-app
+c12ac7fb875d973091314842cb7068383f0bccc506e3db478bca921ffc4f06d0
+
+$ docker ps
+CONTAINER ID   IMAGE                 COMMAND              CREATED         STATUS         PORTS                    NAMES
+c12ac7fb875d   nautilus/python-app   "python server.py"   6 seconds ago   Up 5 seconds   0.0.0.0:8094->3002/tcp   pythonapp_nautilus
+
+# check website status.
+curl http://localhost:8094/

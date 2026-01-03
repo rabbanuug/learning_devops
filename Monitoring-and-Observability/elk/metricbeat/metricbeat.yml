@@ -1,0 +1,19 @@
+metricbeat.modules:
+  - module: system
+    metricsets:
+      - cpu
+      - load
+      - memory
+      - network
+      - process
+      - process_summary
+      - diskio
+      - filesystem
+      - fsstat
+      - uptime
+    period: 10s
+    processes: ['.*']
+    hostfs: /hostfs
+
+output.logstash:
+  hosts: ["logstash:5044"]

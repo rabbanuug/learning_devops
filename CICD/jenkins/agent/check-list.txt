@@ -1,0 +1,6 @@
+[] docker
+necessary apt packages
+ip
+username
+secret from jenkins master
+service to keep the jenkins agent online all the time.

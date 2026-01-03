@@ -1,0 +1,19 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk17  # Pinned version for stability
+    container_name: jenkins-prod
+    # Removed privileged: true for security
+    # Removed user: root (Jenkins user is safer)
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_data:/var/jenkins_home # Using a Named Volume
+    restart: unless-stopped           # Better than 'always' for maintenance
+    environment:
+      - TZ=UTC
+
+volumes:
+  jenkins_data: # Define the managed volume here
+  
+# cat /var/jenkins_home/secrets/initialAdminPassword

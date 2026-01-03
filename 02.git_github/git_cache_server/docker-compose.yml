@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  git-cache-server:
+    build:
+      context: .
+      dockerfile: Dockerfile  
+    container_name: git-cache-server
+    volumes:
+      - ./git-cache-data:/srv/git-cache  
+    ports:
+      - "9418:9418" 
+    restart: unless-stopped  

@@ -1,0 +1,18 @@
+An existing VM named xfusion-vm and a managed disk named xfusion-disk already exist in the East US region.
+
+Attach the disk xfusion-disk to the VM xfusion-vm as a data disk.
+Ensure the disk is attached to the VM xfusion-vm.
+Make sure that the virtual machine initialization has been completed before submitting this task.
+
+Solution:
+
+# Fetch your existing resource group name
+RESOURCE_GROUP=$(az group list --query "[0].name" -o tsv)
+
+az vm wait --resource-group "$RESOURCE_GROUP" --name "xfusion-vm" --updated
+
+# check disk type
+az disk show --name "xfusion-disk" --resource-group "$RESOURCE_GROUP" --query "sku.name" -o tsv
+
+# verify disk is attached to the VM
+az vm show --resource-group "$RESOURCE_GROUP" --name "xfusion-vm" --query "storageProfile.dataDisks" --output table

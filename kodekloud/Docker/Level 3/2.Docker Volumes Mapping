@@ -1,0 +1,30 @@
+a. On App Server  1 in Stratos DC pull nginx image (preferably latest tag but others should work too).
+
+b. Create a new container with name ecommerce from the image you just pulled.
+
+c. Map the host volume /opt/sysops with container volume /usr/src/. There is an sample.txt file present on same server under /tmp; copy that file to /opt/sysops. Also please keep the container in running state.
+
+Solution:
+
+docker pull nginx:latest
+docker create --name ecommerce nginx:latest
+
+# remove above container. because have to create it with volume mapping when we create the container.
+
+# copy the sample.txt file
+sudo cp /tmp/sample.txt /opt/sysops/
+
+# recreate with proper volume mapping
+docker create --name ecommerce -v /opt/sysops:/usr/src nginx:latest
+
+# start the container
+docker start ecommerce
+
+# last 2 step can be combine.
+docker run -d --name ecommerce -v /opt/sysops:/usr/src nginx:latest
+
+-v /opt/sysops:/usr/src/: Maps the host directory /opt/sysops to the container directory /usr/src/.
+
+--name ecommerce: Assigns the required name to the container.
+
+-d: Detached mode keeps the container running in the background.

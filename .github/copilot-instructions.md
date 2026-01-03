@@ -1,7 +1,3 @@
-<!--
-Purpose: Short, actionable instructions to help AI coding agents work productively
-with this repository of Linux shell learning notes.
--->
 # Copilot / AI agent instructions
 
 This repository is a collection of short, plain-text learning notes about Linux shell topics (top-level files like `1. command path.txt`, `4. redirects.txt`, `6. bash parameter expansion.txt`). There is no build system, tests, or runtime application. Treat content as user-authored study notes — prefer minimal, reversible edits and ask before reorganizing files.

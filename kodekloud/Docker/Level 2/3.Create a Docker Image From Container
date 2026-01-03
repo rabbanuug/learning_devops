@@ -1,0 +1,4 @@
+Create an image blog:nautilus on Application Server 1 from a container ubuntu_latest that is running on same server.
+
+Solution:
+docker commit ubuntu_latest blog:nautilus

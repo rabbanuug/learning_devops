@@ -1,0 +1,29 @@
+Allocate a Public IP address, name it as xfusion-pip.
+
+# 1. Fetch the existing Resource Group name
+RESOURCE_GROUP=$(az group list --query "[0].name" -o tsv)
+
+# 2. Allocate the Public IP
+az network public-ip create \
+  --name "xfusion-pip" \
+  --resource-group "$RESOURCE_GROUP" \
+  --location "eastus" \
+  --sku "Standard" \
+  --allocation-method "Static"
+
+az network public-ip create \
+  --name "xfusion-pip" \
+  --resource-group "$RESOURCE_GROUP" 
+
+# check the actual ip
+az network public-ip show \
+  --resource-group "$RESOURCE_GROUP" \
+  --name "xfusion-pip" \
+  --query "ipAddress" \
+  --output tsv
+
+# delete the Public IP
+az network public-ip delete \
+  --name "xfusion-pip" \
+  --resource-group "$RESOURCE_GROUP"
+

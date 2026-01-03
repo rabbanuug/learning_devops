@@ -1,0 +1,11 @@
+Add the tag Environment=dev to the virtual machine named devops-vm.
+
+
+# 1. Discover the correct Resource Group for the VM
+RG_NAME=$(az vm list --query "[?name=='devops-vm'].resourceGroup" -o tsv)
+
+# 2. Get the full Resource ID for the VM
+RESOURCE_ID=$(az vm show -g "$RG_NAME" -n "devops-vm" --query id -o tsv)
+
+# 3. Apply the tag using Merge (to keep existing tags)
+az tag update --resource-id "$RESOURCE_ID" --operation Merge --tags Environment=dev
