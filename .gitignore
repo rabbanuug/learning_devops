@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # .gitignore for DevOps/Linux Learning Hub
 # Compiled from both repos
 
@@ -9,11 +10,34 @@ venv/
 .env
 *.key
 *.pub
+=======
+# Sensitive Files/Tokens
+**/github-classic-token
+**/api-token
+**/ssh-key/
+awscli_accessKeys*.csv
+**/secrets.yaml
+**/*.key
+**/*.key.pub
+**/*.pem
+
+# Temporary/Log Files
+*.log
+infrastructure setup guide*.txt
+New Text Document.txt
+
+# Python/Environment
+*venv/
+*.env
+*.pyc
+__pycache__/
+>>>>>>> chore/organize-repo-structure
 
 # Terraform
 .terraform/
 *.tfstate
 *.tfstate.backup
+<<<<<<< HEAD
 
 # Docker
 volumes/
@@ -23,3 +47,13 @@ jenkins_home/
 *.swp
 *.log
 /tmp/
+=======
+*.tfplan
+*.tfr
+.terraform.lock.hcl
+
+# Google Drive Upload
+commands/upload-to-google-drive/service_account.json
+commands/upload-to-google-drive/script3/token.json
+commands/upload-to-google-drive/script3/credentials.json
+>>>>>>> chore/organize-repo-structure
