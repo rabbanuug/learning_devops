@@ -1,0 +1,62 @@
+# can be Use
+container <name> or <id>
+image <name> or <id>
+
+To keep it simple, I will write <name> or <id>
+
+# 
+docker run busybox echo hello world
+docker run alpine echo hello world
+
+# 
+docker ps     # Shows only currently running containers
+docker ps -a  # Shows all containers (running, stopped, exited, and created)
+docker ps -l  # last created container
+docker ps -q  # Shows only container IDs (quiet mode)
+docker ps -aq # Shows all container IDs (all + quiet)
+
+#
+docker images
+docker image ls
+
+docker rmi <image_name>
+
+# Run the container and get access to terminal of the docker. container immediately stopped after exit the container's terminal.
+docker run -t -i ubuntu:14.04 /bin/bash
+docker run -it ubuntu:14.04 /bin/bash
+
+what these flags do?
+-t (or --tty): Allocates a pseudo-TTY for the container
+-i (or --interactive): Keeps STDIN open even if not attached
+
+# run container in detached mode
+docker run -d -p 1234:1234 python:2.7 python -m SimpleHTTPServer 1234  # deprecated
+docker run -d -p 1234:1234 python:3 python -m http.server 1234
+
+# connect to running container and start using shell
+docker exec -it <container_name> /bin/bash
+docker exec -it <container_name> bash
+docker exec -it <container_name> sh
+
+# docker create, start, stop, remove
+
+# 
+docker create -P --expose=1234 python:2.7 python -m SimpleHTTPServer 1234
+
+docker start <container_name> 
+docker stop <container_name>    # send SIGTERM first, then send SIGKILL after grace period
+docker kill <container_name>    # send SIGKILL signal to the container
+docker restart <container_name> # restart stopped container
+docker rm <container_name>      # delete the stopped container.
+
+docker rm $(docker ps -aq) 
+-q : return only the container's IDs.
+
+# Dockerfile
+FROM busybox
+ENV foo=bar
+
+docker run busybox2 env | grep foo
+
+# 
+docker compose up -d

@@ -1,10 +1,12 @@
+https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
+
 #### windows
 msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2.msi
 
 #### ubuntu
 curl "https://awscli.amazonaws.com/awscli-exe-linux-aarch64.zip" -o "awscliv2.zip"
-sudo apt update && sudo apt install unzip
-unzip awscliv2.zip
+sudo apt update && sudo apt install unzip -y
+unzip -u awscliv2.zip  # -u used, if already an old awscli downloaded
 sudo ./aws/install
 
 # rm -rf aws awscliv2.zip
