@@ -1,0 +1,2 @@
+GITHUB_TOKEN=ghp_ABC1234567890abcdefghijklmnopqrstuvwxyz
+NPM_TOKEN=npm_abcdefghijklmnopqrstuvwxyz1234567890
