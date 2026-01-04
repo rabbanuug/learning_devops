@@ -1,7 +1,9 @@
+[extend]
+  useDefault = true
+
 [allowlist]
   description = "Global allowlist"
-  # Allow widely known example/test keys to prevent noise in real repos, 
-  # but for THIS stress test we want to catch valid-looking patterns.
+  # Allow widely known example/test keys to prevent noise in real repos
 
 [[rules]]
     id = "generic-password"
@@ -18,5 +20,5 @@
 [[rules]]
     id = "tailscale-auth-key"
     description = "Tailscale Auth Key"
-    regex = '''tskey-auth-k[a-zA-Z0-9]{10,}CNTRL-[a-zA-Z0-9]{10,}'''
+    regex = '''tskey-auth-k[a-zA-Z0-9]{6,}CNTRL-[a-zA-Z0-9]{10,}'''
     tags = ["tailscale", "key"]
