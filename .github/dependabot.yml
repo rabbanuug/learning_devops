@@ -1,31 +1,102 @@
 version: 2
 updates:
-  # Maintain GitHub Actions workflows
+  # ---------------------
+  # GitHub Actions
+  # ---------------------
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
 
-  # Maintain Dockerfile in git_cache_server
+  # ---------------------
+  # Docker Projects
+  # ---------------------
+  - package-ecosystem: "docker"
+    directory: "/cloud-native/docker/container from Dockerfile"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/linux/smtp/mail-if-any-site-is-down"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/projects/Terraform-EKS-ArgoCD-Prometheus-Grafana-Jenkins/End-to-End-Kubernetes-Three-Tier-DevSecOps-Project/Application-Code/backend"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/projects/Terraform-EKS-ArgoCD-Prometheus-Grafana-Jenkins/End-to-End-Kubernetes-Three-Tier-DevSecOps-Project/Application-Code/frontend"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/projects/cacher/squid"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/projects/cacher/apt-cacher-ng"
+    schedule:
+      interval: "weekly"
   - package-ecosystem: "docker"
     directory: "/git-github/git_cache_server"
     schedule:
       interval: "weekly"
 
-  # Maintain Terraform - OCI Free Tier
+  # ---------------------
+  # NPM (Node.js) Projects
+  # ---------------------
+  - package-ecosystem: "npm"
+    directory: "/projects/Terraform-EKS-ArgoCD-Prometheus-Grafana-Jenkins/End-to-End-Kubernetes-Three-Tier-DevSecOps-Project/Application-Code/backend"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/projects/Terraform-EKS-ArgoCD-Prometheus-Grafana-Jenkins/End-to-End-Kubernetes-Three-Tier-DevSecOps-Project/Application-Code/frontend"
+    schedule:
+      interval: "weekly"
+
+  # ---------------------
+  # Pip (Python) Projects
+  # ---------------------
+  - package-ecosystem: "pip"
+    directory: "/projects/google-drive-uploader/script3"
+    schedule:
+      interval: "weekly"
+
+  # ---------------------
+  # Terraform Projects
+  # ---------------------
+  # OCI
   - package-ecosystem: "terraform"
     directory: "/infrastructure-as-code/terraform/OCI/free-1c1g-instance-creation"
     schedule:
       interval: "weekly"
+  - package-ecosystem: "terraform"
+    directory: "/infrastructure-as-code/terraform/OCI/free-4c-24g-200ssd"
+    schedule:
+      interval: "weekly"
 
-  # Maintain Terraform - AWS
+  # AWS
   - package-ecosystem: "terraform"
     directory: "/infrastructure-as-code/terraform/AWS/create-an-instance-and-update-repo"
     schedule:
       interval: "weekly"
 
-  # Maintain Terraform - Jenkins Server Project
+  # Azure
+  - package-ecosystem: "terraform"
+    directory: "/infrastructure-as-code/terraform/Azure"
+    schedule:
+      interval: "weekly"
+
+  # Complex Projects (EKS/Jenkins)
   - package-ecosystem: "terraform"
     directory: "/projects/Terraform-EKS-ArgoCD-Prometheus-Grafana-Jenkins/End-to-End-Kubernetes-Three-Tier-DevSecOps-Project/Jenkins-Server-TF"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "terraform"
+    directory: "/projects/Terraform-EKS-ArgoCD-Prometheus-Grafana-Jenkins/EKS-Terraform-GitHub-Actions/eks"
+    schedule:
+      interval: "weekly"
+
+  # Study/Labs (Selected root configs)
+  - package-ecosystem: "terraform"
+    directory: "/infrastructure-as-code/terraform/study/kodekloud"
     schedule:
       interval: "weekly"
