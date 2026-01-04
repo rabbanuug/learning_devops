@@ -1,0 +1,31 @@
+version: 2
+updates:
+  # Maintain GitHub Actions workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  # Maintain Dockerfile in git_cache_server
+  - package-ecosystem: "docker"
+    directory: "/git-github/git_cache_server"
+    schedule:
+      interval: "weekly"
+
+  # Maintain Terraform - OCI Free Tier
+  - package-ecosystem: "terraform"
+    directory: "/infrastructure-as-code/terraform/OCI/free-1c1g-instance-creation"
+    schedule:
+      interval: "weekly"
+
+  # Maintain Terraform - AWS
+  - package-ecosystem: "terraform"
+    directory: "/infrastructure-as-code/terraform/AWS/create-an-instance-and-update-repo"
+    schedule:
+      interval: "weekly"
+
+  # Maintain Terraform - Jenkins Server Project
+  - package-ecosystem: "terraform"
+    directory: "/projects/Terraform-EKS-ArgoCD-Prometheus-Grafana-Jenkins/End-to-End-Kubernetes-Three-Tier-DevSecOps-Project/Jenkins-Server-TF"
+    schedule:
+      interval: "weekly"
