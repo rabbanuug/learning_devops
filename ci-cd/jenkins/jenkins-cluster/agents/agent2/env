@@ -1,3 +1,0 @@
-JENKINS_URL=http://jenkins-master:8080
-JENKINS_AGENT_NAME=agent2
-JENKINS_SECRET=e3d1821ef6ac90b44ceccc3df43a419cf2a3f0f25313d264baaf84cea1eb938b
