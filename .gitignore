@@ -46,7 +46,6 @@ New Text Document.txt
 
 # Docker
 volumes/
-jenkins_home/
 
 # Google Drive Upload
 commands/upload-to-google-drive/service_account.json
@@ -58,3 +57,9 @@ commands/upload-to-google-drive/script3/credentials.json
 **/postgres-data/
 **/elasticsearch-data/
 **/.git/
+
+# Gitleaks, trivy, and bandit
+.gitleaks-ignore
+
+# Jenkins
+*/jenkins_home/*

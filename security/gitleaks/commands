@@ -1,0 +1,25 @@
+# Scan current directory (no git history, just files)
+docker run --rm -v "$(pwd):/repo" zricethezav/gitleaks:latest detect \
+  --source="/repo" \
+  --no-git \
+  --verbose
+  
+# Scan with git history (finds secrets in commits)
+docker run --rm -v "$(pwd):/repo" zricethezav/gitleaks:latest detect \
+  --source="/repo" \
+  --verbose
+
+# Generate JSON report
+docker run --rm -v "$(pwd):/repo" zricethezav/gitleaks:latest detect \
+  --source="/repo" \
+  --no-git \
+  --report-format=json \
+  --report-path="/repo/gitleaks-report.json"
+
+
+# Generate HTML report
+docker run --rm -v "$(pwd):/repo" zricethezav/gitleaks:latest detect \
+  --source="/repo" \
+  --no-git \
+  --report-format=html \
+  --report-path="/repo/security/reports/gitleaks-report.html"

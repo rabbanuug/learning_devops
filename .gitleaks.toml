@@ -4,6 +4,13 @@
 [allowlist]
   description = "Global allowlist"
   # Allow widely known example/test keys to prevent noise in real repos
+  paths = [
+    '''(^|/)\.git/''',        # Ignore .git folder - contains internal git data with hash-like strings
+    '''(^|/)node_modules/''', # Ignore node_modules - npm dependencies often have example/test keys
+    '''(^|/)vendor/''',       # Ignore vendor folders - third-party code (Go/PHP dependencies)
+    '''\.test\.''',           # Ignore files with ".test." in name - test files may have fake secrets
+    '''_test\.go$''',         # Ignore Go test files (*_test.go) - commonly use mock credentials
+  ]
 
 [[rules]]
     id = "generic-password"
