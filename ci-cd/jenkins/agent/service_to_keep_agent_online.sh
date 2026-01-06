@@ -1,10 +1,7 @@
-eyJpcEFkZHJlc3MiOiIxOTIuMTY4LjIuMjMzIiwiZmluZ2VycHJpbnQiOiI2MTozQjpFNzpERDo0NzowRDpBRDoxQzowRTpDODpGMTo0NzoyRToyRjo5Nzo4QzoxODo5MTo2NDpGRDpDOTpEQTozOTo5QToxODpGRjpERDoyQzoxRTo5RTo0NTowRiIsInBlZXJMaW5rcyI6eyIwIjoiMTkyLjE2OC4yLjIzMyJ9LCJyaW5nX2FkZHIiOlsiMTkyLjE2OC4yLjIzMyJdLCJ0b3RlbSI6eyJpcF92ZXJzaW9uIjoiaXB2NC02IiwiY2x1c3Rlcl9uYW1lIjoiaW1yYW5zbGFiIiwic2VjYXV0aCI6Im9uIiwibGlua19tb2RlIjoicGFzc2l2ZSIsImNvbmZpZ192ZXJzaW9uIjoiNCIsInZlcnNpb24iOiIyIiwiaW50ZXJmYWNlIjp7IjAiOnsibGlua251bWJlciI6IjAifX19fQ==
-
-
 read -p "Enter Jenkins agent name: " AGENT_NAME
 read -p "Enter Jenkins agent secret: " AGENT_SECRET
-read -p "Enter Jenkins master URL (default: http://192.168.2.201:8080/): " JENKINS_URL
-JENKINS_URL=${JENKINS_URL:-http://jenkins-master:8080/}
+read -p "Enter Jenkins master URL (default: http://$JENKINS_URL:8080/): " JENKINS_URL
+JENKINS_URL=${JENKINS_URL:-http://$JENKINS_URL:8080/}
 
 SERVICE_FILE="/etc/systemd/system/jenkins-agent.service"
 WORKDIR="/opt/jenkins-agent"
