@@ -4,8 +4,35 @@ services:
     container_name: agent1
     restart: unless-stopped
     env_file:
-      - ./agent1/env
+      - ./agent1/.env
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
       - ./agent1:/home/jenkins/agent
-# ... add other agents similarly if needed
+    networks:
+      - jenkins
+
+  agent2:
+    image: jenkins/inbound-agent:latest
+    container_name: agent2
+    restart: unless-stopped
+    env_file:
+      - ./agent2/.env
+    volumes:
+      - ./agent2:/home/jenkins/agent
+    networks:
+      - jenkins
+
+  agent3:
+    image: jenkins/inbound-agent:latest
+    container_name: agent3
+    restart: unless-stopped
+    env_file:
+      - ./agent3/.env
+    volumes:
+      - ./agent3:/home/jenkins/agent
+    networks:
+      - jenkins
+
+networks:
+  jenkins:
+    name: jenkins
+    external: true

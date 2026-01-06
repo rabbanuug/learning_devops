@@ -12,8 +12,15 @@ services:
     restart: unless-stopped           # Better than 'always' for maintenance
     environment:
       - TZ=UTC
+    networks:
+      - jenkins
 
 volumes:
   jenkins_data: # Define the managed volume here
   
+networks:
+  jenkins:
+    name: jenkins
+    external: true
+
 # cat /var/jenkins_home/secrets/initialAdminPassword

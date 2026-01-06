@@ -6,7 +6,6 @@ services:
     env_file:
       - ./agent1/env
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
       - ./agent1:/home/jenkins/agent
     networks:
       - jenkins
@@ -18,7 +17,6 @@ services:
     env_file:
       - ./agent2/env
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
       - ./agent2:/home/jenkins/agent
     networks:
       - jenkins
@@ -30,8 +28,6 @@ services:
     env_file:
       - ./agent3/env
     volumes:
-      - /home/sky/Desktop/repos/bedrock_mother-company:/home/jenkins/workspace/'git pull the mother-company'
-      - /var/run/docker.sock:/var/run/docker.sock
       - ./agent3:/home/jenkins/agent
     networks:
       - jenkins
@@ -40,7 +36,3 @@ networks:
   jenkins:
     name: jenkins
     external: true
-
-
-sudo chown -R 1000:1000 /home/sky/Desktop/repos/bedrock_mother-company
-sudo chmod -R 755 /home/sky/Desktop/repos/bedrock_mother-company
