@@ -63,3 +63,6 @@ commands/upload-to-google-drive/script3/credentials.json
 
 # Jenkins
 */jenkins_home/*
+
+# Reports
+*/reports/*
