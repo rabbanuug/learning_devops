@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db-deployment
+  labels:
+    name: db-deployment
+    app: demo-voting-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: db-pod
+      app: demo-voting-app
+  template:
+    metadata:
+      labels:
+        name: db-pod
+        app: demo-voting-app
+    spec:
+      containers:
+        - name: db-container
+          image: postgres:9.4
+          ports:
+          - containerPort: 5432
+          env: 
+            - name: POSTGRES_PASSWORD
+              value: "postgres"
+            - name: POSTGRES_USER
+              value: "postgres"
+        
