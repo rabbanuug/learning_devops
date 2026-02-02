@@ -1,0 +1,72 @@
+---
+- name: Install dependencies
+  apt:
+    name:
+      - apt-transport-https
+      - wget
+      - gnupg
+    state: present
+    update_cache: yes
+
+- name: Create keyrings directory
+  file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: "0755"
+
+- name: Add Grafana GPG key
+  shell: |
+    wget -q -O - https://apt.grafana.com/gpg.key | gpg --dearmor | tee /etc/apt/keyrings/grafana.gpg > /dev/null
+  args:
+    creates: /etc/apt/keyrings/grafana.gpg
+
+- name: Add Grafana Repository
+  copy:
+    dest: /etc/apt/sources.list.d/grafana.list
+    content: "deb [signed-by=/etc/apt/keyrings/grafana.gpg] https://apt.grafana.com stable main"
+    mode: "0644"
+
+- name: Update apt cache
+  apt:
+    update_cache: yes
+
+# Install Agents via APT
+- name: Install Promtail and Node Exporter
+  apt:
+    name:
+      - promtail
+      - prometheus-node-exporter
+    state: present
+
+# Configure Promtail
+- name: Configure Promtail
+  template:
+    src: promtail-config.yml.j2
+    dest: /etc/promtail/config.yml
+    owner: root
+    group: root
+    mode: "0644"
+  vars:
+    monitor_ip: "{{ groups['monitoring'][0] }}"
+  notify: Restart Promtail
+
+# Service Management
+- name: Enable and Start Services
+  systemd:
+    name: "{{ item }}"
+    enabled: yes
+    state: started
+  loop:
+    - promtail
+    - prometheus-node-exporter
+
+- name: Configure Proxmox Status Config (Add Gateway)
+  shell: |
+    if [ ! -f /etc/pve/status.cfg ]; then touch /etc/pve/status.cfg; fi
+    if ! grep -q "influxdb: proxmox" /etc/pve/status.cfg; then
+      echo "influxdb: proxmox" >> /etc/pve/status.cfg
+      echo "  server {{ monitor_ip }}" >> /etc/pve/status.cfg
+      echo "  port 8089" >> /etc/pve/status.cfg
+    fi
+  vars:
+    monitor_ip: "{{ groups['monitoring'][0] }}"

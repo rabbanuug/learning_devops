@@ -1,0 +1,59 @@
+---
+- name: Create monitoring directory
+  file:
+    path: /opt/monitoring
+    state: directory
+    mode: "0755"
+
+- name: Create config directories
+  file:
+    path: "/opt/monitoring/{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - prometheus
+    - loki
+    - grafana/provisioning/datasources
+    - grafana/provisioning/dashboards
+
+- name: Copy Docker Compose
+  template:
+    src: docker-compose.yml.j2
+    dest: /opt/monitoring/docker-compose.yml
+
+- name: Copy Prometheus Config
+  template:
+    src: prometheus.yml.j2
+    dest: /opt/monitoring/prometheus/prometheus.yml
+
+- name: Copy Loki Config
+  template:
+    src: loki-config.yaml.j2
+    dest: /opt/monitoring/loki/local-config.yaml
+
+- name: Copy Grafana Datasources
+  template:
+    src: datasources.yaml.j2
+    dest: /opt/monitoring/grafana/provisioning/datasources/datasources.yaml
+
+- name: Copy Grafana Dashboards Config
+  template:
+    src: dashboards.yaml.j2
+    dest: /opt/monitoring/grafana/provisioning/dashboards/dashboards.yaml
+
+- name: Create Dashboards Directory
+  file:
+    path: /opt/monitoring/grafana/dashboards
+    state: directory
+    mode: "0755"
+
+- name: Copy Dashboard JSONs
+  copy:
+    src: files/
+    dest: /opt/monitoring/grafana/dashboards/
+    mode: "0644"
+
+- name: Start Monitoring Stack
+  shell: docker compose down && docker compose up -d
+  args:
+    chdir: /opt/monitoring

@@ -1,0 +1,13 @@
+---
+- name: Setup Monitoring Node
+  hosts: monitoring
+  become: true
+  roles:
+    - docker
+    - monitor-deploy
+
+- name: Setup Proxmox Host Agent
+  hosts: proxmox
+  become: true
+  roles:
+    - monitor-agent
