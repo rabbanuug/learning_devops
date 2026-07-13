@@ -1,3 +1,0 @@
-#!/bin/bash
-# Fix Docker Permissions
-...
