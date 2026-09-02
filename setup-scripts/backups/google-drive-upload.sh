@@ -1,3 +1,0 @@
-#!/bin/bash
-# Google Drive Backup Upload Script
-...
