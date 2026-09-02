@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-# Change Linux Username (Root only)
-...
